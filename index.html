@@ -161,11 +161,10 @@ h1 {
 function playMusic() {
     const song = document.getElementById("ourSong");
 
-    if (song.paused) {
-        song.play();
-    } else {
-        song.pause();
-    }
+    song.play().catch(error => {
+        console.log("Music playback error:", error);
+        alert("Unable to play the song. Please check the MP3 file.");
+    });
 }
 </script>
     
@@ -173,7 +172,9 @@ function playMusic() {
 
 <h1>Happy Birthday My Love 💖</h1>
 
-<button class="music-btn" onclick="playMusic()">🎵 Play Our Song</button>
+<button class="music-btn" onclick="playMusic()">
+    🎵 Play Our Song
+</button>
 
 <!-- DECEMBER 2024 MUSIC -->
 <div class="music-section">
@@ -181,7 +182,7 @@ function playMusic() {
 
   <div class="music-card">
     <h3>December 2024 💕</h3>
-    <audio id="ourSong" controls preload="auto">
+    <audio id="ourSong" preload="auto">
     <source src="MyFavSong.mp3" type="audio/mpeg">
 </audio>
   </div>
