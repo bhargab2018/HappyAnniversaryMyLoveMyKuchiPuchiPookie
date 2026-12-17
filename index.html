@@ -163,9 +163,32 @@ h1 {
 
 <button class="music-btn" onclick="playMusic()">🎵 Play Our Song</button>
 
-<audio id="music" loop>
-  <source src="song/2024.mp3" type="audio/mpeg">
-</audio>
+
+<div class="music-section">
+  <h2>🎵 Our Special Songs 💗</h2>
+
+  <div class="music-card">
+    <h3>December 2024 💕</h3>
+    <audio controls preload="none">
+      <source src="songs/2024.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <div class="music-card">
+    <h3>2025 🌷</h3>
+    <audio controls preload="none">
+      <source src="songs/2025.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <div class="music-card">
+    <h3>2026 ✨</h3>
+    <audio controls preload="none">
+      <source src="songs/2026.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</div>
+
 
 <!-- POPUP -->
 <div class="popup" id="popup" onclick="closePopup()">
