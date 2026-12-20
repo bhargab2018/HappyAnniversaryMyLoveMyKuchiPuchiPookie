@@ -270,33 +270,77 @@ button:hover {
 </audio>
 
 <script>
-const heartScreen = document.getElementById("heartScreen");
-const welcome = document.getElementById("welcome");
 const song = document.getElementById("ourSong");
 const musicBtn = document.getElementById("musicBtn");
 
-// Reveal welcome page after the heart animation
-window.addEventListener("load", function() {
-  setTimeout(function() {
-    heartScreen.classList.add("hide");
-    welcome.classList.add("show");
-  }, 3000);
-});
+let heartInterval = null;
 
-// Play and stop music
+function createHeart() {
+  const shower = document.getElementById("heartShower");
+  if (!shower) return;
+
+  const heart = document.createElement("span");
+
+  const hearts = ["💗", "💕", "💖", "💘", "❤️", "💓", "♡"];
+
+  heart.className = "shower-heart";
+  heart.textContent = hearts[
+    Math.floor(Math.random() * hearts.length)
+  ];
+
+  // Random small and big hearts
+  const size = 14 + Math.random() * 35;
+  heart.style.fontSize = size + "px";
+
+  // Random screen position
+  heart.style.left = Math.random() * 100 + "vw";
+
+  // Different floating speeds
+  const duration = 3 + Math.random() * 4;
+  heart.style.animationDuration = duration + "s";
+
+  shower.appendChild(heart);
+
+  // Remove hearts after animation
+  setTimeout(() => heart.remove(), duration * 1000 + 500);
+}
+
+function startHeartShower() {
+  if (heartInterval) return;
+
+  // Initial shower of hearts
+  for (let i = 0; i < 35; i++) {
+    setTimeout(createHeart, i * 65);
+  }
+
+  // Continuous shower while music plays
+  heartInterval = setInterval(createHeart, 140);
+}
+
+function stopHeartShower() {
+  clearInterval(heartInterval);
+  heartInterval = null;
+}
+
 function toggleMusic() {
   if (song.paused) {
-    song.play().then(function() {
+    song.play().then(() => {
       musicBtn.textContent = "💕 Stop Our Song";
-    }).catch(function() {
+      startHeartShower();
+    }).catch(() => {
+      musicBtn.textContent = "💗 Play Our Favourite Song 🎶";
       alert("Please check that song.mp3 is uploaded correctly.");
     });
   } else {
     song.pause();
     song.currentTime = 0;
     musicBtn.textContent = "💗 Play Our Favourite Song 🎶";
+    stopHeartShower();
   }
 }
+
+// Stop the hearts if the song ends or is stopped
+song.addEventListener("ended", stopHeartShower);
 
 // Cute transition to the next page
 function goToStory() {
