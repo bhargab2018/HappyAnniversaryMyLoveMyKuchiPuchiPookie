@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Memory 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  color: #503943;
+  background:
+    radial-gradient(circle at 10% 15%, #fff0f2 0, transparent 35%),
+    radial-gradient(circle at 90% 85%, #f4dce5 0, transparent 35%),
+    linear-gradient(135deg, #f8e9e9, #f4e8e0, #ead8e0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+  overflow-x: hidden;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ambient span {
+  position: absolute;
+  bottom: -50px;
+  color: rgba(177, 100, 126, 0.25);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 510px;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  background: rgba(255, 250, 248, 0.88);
+  border: 1px solid rgba(255,255,255,0.85);
+  border-radius: 26px;
+  padding: 30px 23px;
+  box-shadow: 0 20px 60px rgba(102, 57, 75, 0.13);
+  text-align: center;
+  backdrop-filter: blur(12px);
+  animation: appear .7s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: #ad7188;
+  letter-spacing: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  color: #75465a;
+}
+
+h1 {
+  font-size: 32px;
+  line-height: 1.25;
+  margin: 8px 0 13px;
+}
+
+h2 {
+  font-size: 27px;
+  margin: 10px 0;
+}
+
+.subtitle {
+  color: #896d78;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.line {
+  width: 55px;
+  height: 2px;
+  background: #d7a6b5;
+  margin: 20px auto;
+  border-radius: 5px;
+}
+
+.chapter {
+  color: #b17c90;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.photo-frame {
+  background: white;
+  padding: 9px 9px 18px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(80,40,55,.15);
+  transform: rotate(-1deg);
+  margin: 22px auto;
+  max-width: 330px;
+}
+
+.photo-frame img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.photo-caption {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #8b6272;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.question {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #684b57;
+  margin: 18px 0;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-top: 23px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: .25s ease;
+}
+
+.choice {
+  padding: 12px 25px;
+  border-radius: 30px;
+  background: #f4e1e7;
+  color: #80566a;
+  border: 1px solid #e9cbd6;
+  font-weight: 600;
+  min-width: 115px;
+}
+
+.choice:hover, .choice.selected {
+  background: #9e637b;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.main-btn {
+  background: linear-gradient(135deg, #a76d84, #825269);
+  color: white;
+  padding: 13px 28px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 20px;
+  box-shadow: 0 7px 18px rgba(130,82,105,.2);
+}
+
+.main-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(130,82,105,.3);
+}
+
+.main-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.reaction {
+  min-height: 44px;
+  font-size: 13px;
+  color: #a35d79;
+  line-height: 1.7;
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+input, textarea {
+  width: 100%;
+  border: 1px solid #e5cbd4;
+  background: #fffafa;
+  border-radius: 14px;
+  padding: 14px;
+  color: #684b57;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  outline: none;
+  margin-top: 12px;
+  resize: vertical;
+}
+
+input:focus, textarea:focus {
+  border-color: #b47a91;
+  box-shadow: 0 0 0 3px rgba(180,122,145,.12);
+}
+
+textarea {
+  min-height: 135px;
+}
+
+.progress {
+  height: 4px;
+  width: 100%;
+  background: #f0dfe5;
+  border-radius: 10px;
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 33%;
+  background: #a76d84;
+  border-radius: 10px;
+  transition: width .4s;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.small-note {
+  font-size: 11px;
+  color: #a18490;
+  margin-top: 14px;
+  line-height: 1.7;
+}
+
+.big-heart {
+  font-size: 52px;
+  animation: heartbeat 1.2s infinite;
+  margin: 15px;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.18); }
+}
+
+.footer {
+  text-align: center;
+  color: #a17d8c;
+  font-size: 10px;
+  margin-top: 20px;
+  letter-spacing: 1px;
+}
+
+@media(max-width:380px) {
+  .card { padding: 25px 17px; }
+  h1 { font-size: 28px; }
+  h2 { font-size: 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient" id="ambient"></div>
+
+<div class="container">
+<div class="card">
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="eyebrow">A little something for you</div>
+  <h1>A Little Trip Down Our Memory Lane 💌</h1>
+  <div class="line"></div>
+  <p class="subtitle">
+    Some moments are too special to be forgotten.
+    And today, madam, we're going to test your memory. 😌
+  </p>
+  <div class="big-heart">💗</div>
+  <p class="question">
+    Ready to travel back to one of my favourite days?
+  </p>
+  <button class="main-btn" onclick="startMemory()">
+    Let's go, pookie 🥹 →
+  </button>
+</section>
+
+<!-- CHAPTER 1 -->
+<section id="chapter1" class="hidden">
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="chapter">Chapter 01 · The Photograph 📸</div>
+  <h2>Look closely, pookie...</h2>
+
+  <div class="photo-frame">
+    <!-- CHANGE THIS IMAGE NAME TO YOUR PHOTO FILE -->
+    <img src="memory-photo.jpg" alt="Our special memory"
+         onerror="this.style.display='none'; document.getElementById('photoError').style.display='block';">
+    <div id="photoError" class="small-note" style="display:none;">
+      📸 Add your picture named memory-photo.jpg in the same GitHub folder.
+    </div>
+    <div class="photo-caption">A moment I'll always remember ❤️</div>
+  </div>
+
+  <p class="question">
+    Do you remember this photo?
+    <br>
+    The day you came to meet me outside my school after classes... 🥹
+  </p>
+
+  <div class="buttons">
+    <button class="choice" onclick="chooseMemory('Yes 🥹', this)">YES 🥹</button>
+    <button class="choice" onclick="chooseMemory('No 🙈', this)">NO 🙈</button>
+  </div>
+
+  <div class="reaction" id="photoReaction"></div>
+
+  <button class="main-btn" id="photoNext" disabled onclick="goToDate()">
+    Next Question →
+  </button>
+</section>
+
+<!-- CHAPTER 2 -->
+<section id="chapter2" class="hidden">
+  <div class="progress"><div class="progress-fill" style="width:66%"></div></div>
+  <div class="chapter">Chapter 02 · The Secret Date 🗓️</div>
+  <h2>Okay, one more test!</h2>
+
+  <div class="big-heart">🕰️</div>
+
+  <p class="question">
+    Now tell me, do you remember the exact date of this little adventure?
+    <br><br>
+    No cheating, madam. Google Calendar is not allowed. 😂
+  </p>
+
+  <input type="text" id="dateAnswer"
+    placeholder="Write the date here...">
+
+  <p class="small-note">
+    Take your time. I want to see if this date lives in your memory too. ❤️
+  </p>
+
+  <button class="main-btn" onclick="goToFeelings()">
+    Next Question →
+  </button>
+</section>
+
+<!-- CHAPTER 3 -->
+<section id="chapter3" class="hidden">
+  <div class="progress"><div class="progress-fill" style="width:100%"></div></div>
+  <div class="chapter">Chapter 03 · Your Heart That Day 💗</div>
+  <h2>Now, tell me something...</h2>
+
+  <div class="big-heart">💌</div>
+
+  <p class="question">
+    When you came to meet me outside my school that day,
+    what was going on in your heart?
+    <br><br>
+    Were you nervous? Excited? Shy?
+    Were you secretly smiling?
+    Or were you just thinking, "Finally, this boy!" 😂
+    <br><br>
+    I want to hear the version of this memory that lives in your heart.
+  </p>
+
+  <textarea id="feelingsAnswer"
+    placeholder="Tell me everything... I'm listening ❤️"></textarea>
+
+  <button class="main-btn" id="submitBtn" onclick="saveMemory()">
+    Save our little memory 💗
+  </button>
+
+  <p class="small-note" id="saveStatus"></p>
+</section>
+
+<!-- FINAL -->
+<section id="finalScreen" class="hidden">
+  <div class="eyebrow">A memory worth keeping</div>
+  <div class="big-heart">❤️</div>
+  <h1>18 December 2024</h1>
+  <div class="line"></div>
+
+  <p class="question">
+    Just an ordinary date for the world, perhaps.
+    <br><br>
+    But for me, it's the day you came to meet me outside my school
+    and gave me a memory I'll always keep close to my heart.
+    <br><br>
+    And no matter how many years pass,
+    I hope we'll keep making beautiful little memories together.
+  </p>
+
+  <h2>I love you, pookie. 🥹💗</h2>
+
+  <p class="subtitle">Thank you for being part of my favourite memories.</p>
+</section>
+
+</div>
+<div class="footer">MADE WITH LOVE · JUST FOR YOU ♡</div>
+</div>
+
+<script>
+// YOUR EXISTING SUPABASE PROJECT
+const SUPABASE_URL = "https://grewhqhdluugwzuytscc.supabase.co";
+
+// Paste the SAME publishable key used in your working love quiz.
+const SUPABASE_KEY = "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let photoAnswer = "";
+let dateAnswer = "";
+let feelingsAnswer = "";
+
+function showSection(id) {
+  document.querySelectorAll(".card section").forEach(section => {
+    section.classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function startMemory() {
+  showSection("chapter1");
+}
+
+function chooseMemory(answer, button) {
+  photoAnswer = answer;
+
+  document.querySelectorAll(".choice").forEach(btn => {
+    btn.classList.remove("selected");
+  });
+  button.classList.add("selected");
+
+  const reaction = document.getElementById("photoReaction");
+
+  if (answer.startsWith("Yes")) {
+    reaction.innerHTML = "Awww! 🥹❤️ I knew this memory was special to you too!";
+    heartBurst();
+  } else {
+    reaction.innerHTML = "WHATTTT?! 😭 Madam, are you sure? Should I file a missing-memory complaint? 😂❤️";
+  }
+
+  document.getElementById("photoNext").disabled = false;
+}
+
+function goToDate() {
+  showSection("chapter2");
+}
+
+function goToFeelings() {
+  dateAnswer = document.getElementById("dateAnswer").value.trim();
+
+  if (!dateAnswer) {
+    alert("Pookie, at least give the date a try! 😂❤️");
+    return;
+  }
+
+  showSection("chapter3");
+}
+
+async function saveMemory() {
+  feelingsAnswer = document.getElementById("feelingsAnswer").value.trim();
+
+  if (!feelingsAnswer) {
+    alert("You have to tell me how you felt that day! 🥹");
+    return;
+  }
+
+  if (SUPABASE_KEY === "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE") {
+    alert("Please add your existing Supabase publishable key in the code first.");
+    return;
+  }
+
+  const submitBtn = document.getElementById("submitBtn");
+  const status = document.getElementById("saveStatus");
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Saving our memory... 💗";
+  status.textContent = "Just a little moment...";
+
+  const memoryAnswers = [
+    {
+      question: "Do you remember this photo?",
+      answer: photoAnswer
+    },
+    {
+      question: "What was the date?",
+      answer: dateAnswer
+    },
+    {
+      question: "How did you feel when you came to meet me?",
+      answer: feelingsAnswer
+    }
+  ];
+
+  try {
+    const { error } = await supabaseClient
+      .from("love_quiz_responses")
+      .insert([{ answers: memoryAnswers }]);
+
+    if (error) throw error;
+
+    showSection("finalScreen");
+    heartBurst();
+
+  } catch (error) {
+    console.error("Saving error:", error);
+    status.textContent = "Oops! The memory couldn't be saved. Please try again. ❤️";
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Try saving again 💗";
+  }
+}
+
+function heartBurst() {
+  const symbols = ["💗", "💕", "❤️", "💖", "♡"];
+
+  for (let i = 0; i < 22; i++) {
+    const heart = document.createElement("span");
+    heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-30px";
+    heart.style.fontSize = (15 + Math.random() * 22) + "px";
+    heart.style.zIndex = "10";
+    heart.style.pointerEvents = "none";
+    heart.style.transition = "transform 3s ease, opacity 3s ease";
+
+    document.body.appendChild(heart);
+
+    requestAnimationFrame(() => {
+      heart.style.transform =
+        `translateY(-${window.innerHeight + 100}px) rotate(${Math.random()*360}deg)`;
+      heart.style.opacity = "0";
+    });
+
+    setTimeout(() => heart.remove(), 3100);
+  }
+}
+
+// Gentle floating background hearts
+const ambient = document.getElementById("ambient");
+
+setInterval(() => {
+  const heart = document.createElement("span");
+  heart.textContent = Math.random() > .5 ? "♡" : "♥";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (12 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (8 + Math.random() * 8) + "s";
+
+  ambient.appendChild(heart);
+  setTimeout(() => heart.remove(), 17000);
+}, 900);
+</script>
+
+</body>
+</html>
