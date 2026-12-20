@@ -452,13 +452,30 @@ function startQuiz() {
 function answerMemory(value) {
   answers.firstMemory = value;
 
-  const feedback = document.getElementById("memoryFeedback");
+  const yesBtn = document.querySelector(
+    '#question1 button[onclick="answerMemory(\'Yes\')"]'
+  );
+
+  const noBtn = document.querySelector(
+    '#question1 button[onclick="answerMemory(\'No\')"]'
+  );
+
+  yesBtn.style.background = "";
+  yesBtn.style.color = "";
+  noBtn.style.background = "";
+  noBtn.style.color = "";
 
   if (value === "Yes") {
-    feedback.textContent =
+    yesBtn.style.background = "#d96b96";
+    yesBtn.style.color = "#ffffff";
+
+    document.getElementById("memoryFeedback").textContent =
       "Awww! Of course you remember! That day is special to me too. 🥹❤️";
   } else {
-    feedback.textContent =
+    noBtn.style.background = "#e63968";
+    noBtn.style.color = "#ffffff";
+
+    document.getElementById("memoryFeedback").textContent =
       "WHATTT! 😭 How could you forget? I'm filing a cute little complaint! 😂";
   }
 
