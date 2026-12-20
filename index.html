@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Little Love Story ❤️</title>
+<title>Our Love Story 💗</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
@@ -16,179 +16,230 @@
 
 body {
   min-height: 100vh;
-  overflow: hidden;
+  background: linear-gradient(135deg, #fff0f5, #ffd6e5, #ffeaf1);
+  font-family: 'Poppins', sans-serif;
+  color: #89536a;
+  overflow-x: hidden;
+}
+
+#heartScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: linear-gradient(135deg, #ffb6cc, #ff7fa5, #ffc4d6);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #fff0f3, #fce1e8, #fff5f0);
-  font-family: 'Poppins', sans-serif;
-  color: #84445b;
-  text-align: center;
+  overflow: hidden;
+  transition: opacity 1s ease, visibility 1s ease;
 }
 
-.container {
-  padding: 25px;
-  width: 100%;
-  max-width: 500px;
-  position: relative;
-  z-index: 2;
-}
-
-.small {
-  font-size: 12px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: #bd8298;
-}
-
-h1 {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(48px, 12vw, 75px);
-  font-weight: normal;
-  margin: 15px 0;
-  color: #b85c7b;
-}
-
-.subtitle {
-  font-size: 14px;
-  line-height: 1.9;
-  color: #93677a;
-  margin-bottom: 30px;
-}
-
-.envelope {
-  width: 155px;
-  height: 110px;
-  margin: 35px auto;
-  background: #e9a6bb;
-  position: relative;
-  border-radius: 5px;
-  cursor: pointer;
-  box-shadow: 0 12px 25px #c77c9640;
-  transition: transform .4s;
-}
-
-.envelope:hover {
-  transform: translateY(-8px);
-}
-
-.envelope:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-left: 77px solid transparent;
-  border-right: 78px solid transparent;
-  border-top: 65px solid #d985a3;
-  z-index: 2;
+#heartScreen.hide {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .heart {
   position: absolute;
-  top: 39px;
-  left: 65px;
-  font-size: 28px;
-  z-index: 3;
+  bottom: -60px;
+  color: white;
+  font-size: 30px;
+  animation: floatUp 2.8s ease-in forwards;
+  opacity: 0;
+}
+
+.heart:nth-child(1) { left: 5%; animation-delay: 0s; font-size: 35px; }
+.heart:nth-child(2) { left: 15%; animation-delay: .2s; font-size: 25px; }
+.heart:nth-child(3) { left: 25%; animation-delay: .4s; font-size: 45px; }
+.heart:nth-child(4) { left: 35%; animation-delay: .1s; font-size: 30px; }
+.heart:nth-child(5) { left: 45%; animation-delay: .5s; font-size: 50px; }
+.heart:nth-child(6) { left: 55%; animation-delay: .3s; font-size: 28px; }
+.heart:nth-child(7) { left: 65%; animation-delay: .6s; font-size: 40px; }
+.heart:nth-child(8) { left: 75%; animation-delay: .2s; font-size: 32px; }
+.heart:nth-child(9) { left: 85%; animation-delay: .4s; font-size: 48px; }
+.heart:nth-child(10) { left: 95%; animation-delay: .1s; font-size: 30px; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg) scale(.5); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-115vh) rotate(35deg) scale(1.5); opacity: 0; }
+}
+
+.welcome {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.welcome.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.small {
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 10vw, 76px);
+  font-weight: normal;
+  color: #bd6687;
+  margin-bottom: 20px;
+}
+
+.message {
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 25px;
+}
+
+.envelope {
+  font-size: 75px;
+  margin: 10px 0 20px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
 }
 
 button {
   border: none;
-  background: #c76b8b;
-  color: white;
-  padding: 14px 32px;
-  border-radius: 30px;
-  font-family: 'Poppins';
-  font-size: 14px;
   cursor: pointer;
-  box-shadow: 0 7px 18px #bd77904a;
-  transition: .3s;
+  font-family: 'Poppins', sans-serif;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.music-button {
+  background: white;
+  color: #c45f83;
+  border: 1px solid #f2b5ca;
+  border-radius: 30px;
+  padding: 11px 22px;
+  margin: 5px 0 15px;
+  box-shadow: 0 5px 15px #e8a9bf55;
+}
+
+.open-button {
+  background: linear-gradient(135deg, #ff91b5, #e96b96);
+  color: white;
+  border-radius: 35px;
+  padding: 14px 30px;
+  font-size: 14px;
+  box-shadow: 0 8px 20px #d8789955;
 }
 
 button:hover {
-  background: #a94f70;
-  transform: scale(1.05);
+  transform: scale(1.06);
+  box-shadow: 0 8px 22px #d8789977;
 }
 
 .footer {
+  margin-top: 25px;
   font-size: 11px;
-  margin-top: 35px;
-  color: #bd8298;
+  color: #a77b8d;
 }
-
-.floating {
-  position: fixed;
-  bottom: -30px;
-  animation: floatUp linear infinite;
-  opacity: .5;
-  pointer-events: none;
-}
-
-@keyframes floatUp {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<!-- HEART INTRO -->
+<div id="heartScreen">
+  <span class="heart">♥</span>
+  <span class="heart">♥</span>
+  <span class="heart">♥</span>
+  <span class="heart">♥</span>
+  <span class="heart">♥</span>
+  <span class="heart">♥</span>
+  <span class="heart">♥</span>
+  <span class="heart">♥</span>
+  <span class="heart">♥</span>
+  <span class="heart">♥</span>
+</div>
 
-  <div class="small">A little something for you</div>
+<!-- WELCOME PAGE -->
+<main class="welcome" id="welcome">
+  <p class="small">A LITTLE SOMETHING FOR YOU</p>
 
   <h1>Our Love Story</h1>
 
-  <p class="subtitle">
+  <p class="message">
     Two years ago, something beautiful began.<br>
     And if I could go back, I'd still choose that day.<br>
-    I'd still choose you. ❤️
+    I'd still choose you. 💗
   </p>
 
-  <div class="envelope" onclick="openStory()">
-    <div class="heart">❤️</div>
-  </div>
+  <div class="envelope">💌</div>
 
-  <p class="subtitle">
-    Someone has made something special for you...
-  </p>
+  <p class="message">Someone has made something special for you...</p>
 
-  <button onclick="openStory()">
-    Open Your Surprise 💌
+  <button class="music-button" id="musicBtn" onclick="toggleMusic()">
+    💗 Play Our Favourite Song 🎶
   </button>
 
-  <div class="footer">
-    MADE WITH LOVE, JUST FOR YOU ♡
-  </div>
+  <button class="open-button" onclick="goToStory()">
+    Open Our Surprise 💕
+  </button>
 
-</div>
+  <p class="footer">Made with love, just for you. ♡</p>
+</main>
+
+<audio id="ourSong" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
 
 <script>
-function openStory() {
-  // Change this to the next page's filename
-  window.location.href = "story.html";
+const heartScreen = document.getElementById("heartScreen");
+const welcome = document.getElementById("welcome");
+const song = document.getElementById("ourSong");
+const musicBtn = document.getElementById("musicBtn");
+
+// Reveal welcome page after the heart animation
+window.addEventListener("load", function() {
+  setTimeout(function() {
+    heartScreen.classList.add("hide");
+    welcome.classList.add("show");
+  }, 3000);
+});
+
+// Play and stop music
+function toggleMusic() {
+  if (song.paused) {
+    song.play().then(function() {
+      musicBtn.textContent = "💕 Stop Our Song";
+    }).catch(function() {
+      alert("Please check that song.mp3 is uploaded correctly.");
+    });
+  } else {
+    song.pause();
+    song.currentTime = 0;
+    musicBtn.textContent = "💗 Play Our Favourite Song 🎶";
+  }
 }
 
-// Floating hearts
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "floating";
-  heart.innerHTML = ["♡", "♥", "💕", "💗"][
-    Math.floor(Math.random() * 4)
-  ];
+// Cute transition to the next page
+function goToStory() {
+  heartScreen.classList.remove("hide");
+  heartScreen.style.opacity = "1";
+  heartScreen.style.visibility = "visible";
+  heartScreen.innerHTML = '<div style="color:white;text-align:center;font-size:24px;font-family:Poppins,sans-serif;">A little more love awaits... 💗</div>';
 
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (15 + Math.random() * 20) + "px";
-  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 10000);
+  setTimeout(function() {
+    window.location.href = "story.html";
+  }, 1200);
 }
-
-setInterval(createHeart, 500);
 </script>
 
 </body>
