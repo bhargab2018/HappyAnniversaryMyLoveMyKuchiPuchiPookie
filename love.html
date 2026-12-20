@@ -363,6 +363,10 @@ async function nextQuestion() {
   } catch (error) {
     console.error("Submission error:", error);
 
+alert(
+  "ERROR: " +
+  (error.message || JSON.stringify(error))
+);
     alert("Oops! Answers could not be saved. Please try again.");
 
     nextBtn.disabled = false;
