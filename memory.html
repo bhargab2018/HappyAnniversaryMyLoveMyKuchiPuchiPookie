@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4e8e8">
 <title>Our Little Memory 💗</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -42,7 +43,7 @@ body {
   position: absolute;
   bottom: -50px;
   color: rgba(177, 100, 126, 0.25);
-  animation: floatUp linear infinite;
+  animation: floatUp linear forwards;
 }
 
 @keyframes floatUp {
@@ -60,19 +61,26 @@ body {
 }
 
 .card {
-  background: rgba(255, 250, 248, 0.88);
+  background: rgba(255, 250, 248, 0.9);
   border: 1px solid rgba(255,255,255,0.85);
   border-radius: 26px;
   padding: 30px 23px;
   box-shadow: 0 20px 60px rgba(102, 57, 75, 0.13);
   text-align: center;
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   animation: appear .7s ease;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .eyebrow {
@@ -169,6 +177,7 @@ button {
   cursor: pointer;
   font-family: 'Poppins', sans-serif;
   transition: .25s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .choice {
@@ -276,7 +285,9 @@ textarea {
 }
 
 @keyframes heartbeat {
-  50% { transform: scale(1.18); }
+  50% {
+    transform: scale(1.18);
+  }
 }
 
 .footer {
@@ -288,9 +299,24 @@ textarea {
 }
 
 @media(max-width:380px) {
-  .card { padding: 25px 17px; }
-  h1 { font-size: 28px; }
-  h2 { font-size: 24px; }
+  .card {
+    padding: 25px 17px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 </style>
 </head>
@@ -304,36 +330,61 @@ textarea {
 
 <!-- INTRO -->
 <section id="intro">
+
   <div class="eyebrow">A little something for you</div>
+
   <h1>A Little Trip Down Our Memory Lane 💌</h1>
+
   <div class="line"></div>
+
   <p class="subtitle">
     Some moments are too special to be forgotten.
     And today, madam, we're going to test your memory. 😌
   </p>
+
   <div class="big-heart">💗</div>
+
   <p class="question">
     Ready to travel back to one of my favourite days?
   </p>
+
   <button class="main-btn" onclick="startMemory()">
     Let's go, pookie 🥹 →
   </button>
+
 </section>
+
 
 <!-- CHAPTER 1 -->
 <section id="chapter1" class="hidden">
-  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="progress">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
   <div class="chapter">Chapter 01 · The Photograph 📸</div>
+
   <h2>Look closely, pookie...</h2>
 
   <div class="photo-frame">
-    <!-- CHANGE THIS IMAGE NAME TO YOUR PHOTO FILE -->
-    <img src="MyFavMemory.png" alt="Our special memory"
-         onerror="this.style.display='none'; document.getElementById('photoError').style.display='block';">
-    <div id="photoError" class="small-note" style="display:none;">
-      📸 Add your picture named memory-photo.jpg in the same GitHub folder.
+
+    <!-- YOUR PHOTO -->
+    <img
+      src="MyFavMemory.png"
+      alt="Our special memory"
+      id="memoryPhoto"
+      onerror="showPhotoError()"
+    >
+
+    <div id="photoError" class="small-note hidden">
+      📸 Oops! Photo not found. Please check that
+      MyFavMemory.png is uploaded to your GitHub folder.
     </div>
-    <div class="photo-caption">A moment I'll always remember ❤️</div>
+
+    <div class="photo-caption">
+      A moment I'll always remember ❤️
+    </div>
+
   </div>
 
   <p class="question">
@@ -343,21 +394,40 @@ textarea {
   </p>
 
   <div class="buttons">
-    <button class="choice" onclick="chooseMemory('Yes 🥹', this)">YES 🥹</button>
-    <button class="choice" onclick="chooseMemory('No 🙈', this)">NO 🙈</button>
+
+    <button class="choice" onclick="chooseMemory('Yes 🥹', this)">
+      YES 🥹
+    </button>
+
+    <button class="choice" onclick="chooseMemory('No 🙈', this)">
+      NO 🙈
+    </button>
+
   </div>
 
   <div class="reaction" id="photoReaction"></div>
 
-  <button class="main-btn" id="photoNext" disabled onclick="goToDate()">
+  <button
+    class="main-btn"
+    id="photoNext"
+    disabled
+    onclick="goToDate()"
+  >
     Next Question →
   </button>
+
 </section>
+
 
 <!-- CHAPTER 2 -->
 <section id="chapter2" class="hidden">
-  <div class="progress"><div class="progress-fill" style="width:66%"></div></div>
+
+  <div class="progress">
+    <div class="progress-fill" style="width:66%"></div>
+  </div>
+
   <div class="chapter">Chapter 02 · The Secret Date 🗓️</div>
+
   <h2>Okay, one more test!</h2>
 
   <div class="big-heart">🕰️</div>
@@ -368,8 +438,13 @@ textarea {
     No cheating, madam. Google Calendar is not allowed. 😂
   </p>
 
-  <input type="text" id="dateAnswer"
-    placeholder="Write the date here...">
+  <input
+    type="text"
+    id="dateAnswer"
+    placeholder="Write the date here..."
+    maxlength="100"
+    autocomplete="off"
+  >
 
   <p class="small-note">
     Take your time. I want to see if this date lives in your memory too. ❤️
@@ -378,12 +453,19 @@ textarea {
   <button class="main-btn" onclick="goToFeelings()">
     Next Question →
   </button>
+
 </section>
+
 
 <!-- CHAPTER 3 -->
 <section id="chapter3" class="hidden">
-  <div class="progress"><div class="progress-fill" style="width:100%"></div></div>
+
+  <div class="progress">
+    <div class="progress-fill" style="width:100%"></div>
+  </div>
+
   <div class="chapter">Chapter 03 · Your Heart That Day 💗</div>
+
   <h2>Now, tell me something...</h2>
 
   <div class="big-heart">💌</div>
@@ -399,21 +481,34 @@ textarea {
     I want to hear the version of this memory that lives in your heart.
   </p>
 
-  <textarea id="feelingsAnswer"
-    placeholder="Tell me everything... I'm listening ❤️"></textarea>
+  <textarea
+    id="feelingsAnswer"
+    placeholder="Tell me everything... I'm listening ❤️"
+    maxlength="3000"
+  ></textarea>
 
-  <button class="main-btn" id="submitBtn" onclick="saveMemory()">
+  <button
+    class="main-btn"
+    id="submitBtn"
+    onclick="saveMemory()"
+  >
     Save our little memory 💗
   </button>
 
-  <p class="small-note" id="saveStatus"></p>
+  <p class="small-note" id="saveStatus" aria-live="polite"></p>
+
 </section>
+
 
 <!-- FINAL -->
 <section id="finalScreen" class="hidden">
+
   <div class="eyebrow">A memory worth keeping</div>
+
   <div class="big-heart">❤️</div>
+
   <h1>18 December 2024</h1>
+
   <div class="line"></div>
 
   <p class="question">
@@ -428,168 +523,349 @@ textarea {
 
   <h2>I love you, pookie. 🥹💗</h2>
 
-  <p class="subtitle">Thank you for being part of my favourite memories.</p>
+  <p class="subtitle">
+    Thank you for being part of my favourite memories.
+  </p>
+
 </section>
 
 </div>
-<div class="footer">MADE WITH LOVE · JUST FOR YOU ♡</div>
+
+<div class="footer">
+  MADE WITH LOVE · JUST FOR YOU ♡
 </div>
 
+</div>
+
+
 <script>
-// YOUR EXISTING SUPABASE PROJECT
-const SUPABASE_URL = "https://grewhqhdluugwzuytscc.supabase.co";
 
-// Paste the SAME publishable key used in your working love quiz.
-const SUPABASE_KEY = "sb_publishable_r5Cjix8j2NAbcG-g_U4ZHg_ven2ePsn";
+// ==================================
+// SUPABASE CONFIGURATION
+// ==================================
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const SUPABASE_URL =
+  "https://grewhqhdluugwzuytscc.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_r5Cjix8j2NAbcG-g_U4ZHg_ven2ePsn";
+
+let supabaseClient = null;
+
+if (
+  window.supabase &&
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_KEY.length > 20
+) {
+  try {
+    supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+  } catch (error) {
+    console.error("Supabase initialization error:", error);
+  }
+}
+
+
+// ==================================
+// VARIABLES
+// ==================================
 
 let photoAnswer = "";
 let dateAnswer = "";
 let feelingsAnswer = "";
+let isSaving = false;
+
+
+// ==================================
+// NAVIGATION
+// ==================================
 
 function showSection(id) {
+
   document.querySelectorAll(".card section").forEach(section => {
     section.classList.add("hidden");
   });
-  document.getElementById(id).classList.remove("hidden");
+
+  const target = document.getElementById(id);
+
+  if (target) {
+    target.classList.remove("hidden");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
 }
+
 
 function startMemory() {
   showSection("chapter1");
 }
 
+
+// ==================================
+// PHOTO ERROR HANDLING
+// ==================================
+
+function showPhotoError() {
+
+  const photo = document.getElementById("memoryPhoto");
+  const error = document.getElementById("photoError");
+
+  photo.style.display = "none";
+  error.classList.remove("hidden");
+
+}
+
+
+// ==================================
+// PHOTO ANSWER
+// ==================================
+
 function chooseMemory(answer, button) {
+
   photoAnswer = answer;
 
   document.querySelectorAll(".choice").forEach(btn => {
     btn.classList.remove("selected");
   });
+
   button.classList.add("selected");
 
   const reaction = document.getElementById("photoReaction");
 
   if (answer.startsWith("Yes")) {
-    reaction.innerHTML = "Awww! 🥹❤️ I knew this memory was special to you too!";
+
+    reaction.textContent =
+      "Awww! 🥹❤️ I knew this memory was special to you too!";
+
     heartBurst();
+
   } else {
-    reaction.innerHTML = "WHATTTT?! 😭 Madam, are you sure? Should I file a missing-memory complaint? 😂❤️";
+
+    reaction.textContent =
+      "WHATTTT?! 😭 Madam, are you sure? Should I file a missing-memory complaint? 😂❤️";
+
   }
 
   document.getElementById("photoNext").disabled = false;
+
 }
+
 
 function goToDate() {
+
   showSection("chapter2");
+
 }
 
+
+// ==================================
+// DATE ANSWER
+// ==================================
+
 function goToFeelings() {
+
   dateAnswer = document.getElementById("dateAnswer").value.trim();
 
   if (!dateAnswer) {
+
     alert("Pookie, at least give the date a try! 😂❤️");
+
     return;
+
   }
 
   showSection("chapter3");
+
 }
 
+
+// ==================================
+// SAVE ANSWERS TO SUPABASE
+// ==================================
+
 async function saveMemory() {
-  feelingsAnswer = document.getElementById("feelingsAnswer").value.trim();
+
+  if (isSaving) return;
+
+  feelingsAnswer = document
+    .getElementById("feelingsAnswer")
+    .value.trim();
 
   if (!feelingsAnswer) {
+
     alert("You have to tell me how you felt that day! 🥹");
+
     return;
+
   }
 
-  if (SUPABASE_KEY === "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE") {
-    alert("Please add your existing Supabase publishable key in the code first.");
+  if (!supabaseClient) {
+
+    alert(
+      "Supabase connection is unavailable. Please check your internet connection and configuration."
+    );
+
     return;
+
   }
 
   const submitBtn = document.getElementById("submitBtn");
+
   const status = document.getElementById("saveStatus");
 
+  isSaving = true;
+
   submitBtn.disabled = true;
+
   submitBtn.textContent = "Saving our memory... 💗";
-  status.textContent = "Just a little moment...";
+
+  status.textContent = "Just a little moment... ❤️";
+
 
   const memoryAnswers = [
+
     {
       question: "Do you remember this photo?",
       answer: photoAnswer
     },
+
     {
       question: "What was the date?",
       answer: dateAnswer
     },
+
     {
       question: "How did you feel when you came to meet me?",
       answer: feelingsAnswer
     }
+
   ];
 
+
   try {
+
     const { error } = await supabaseClient
       .from("love_quiz_responses")
-      .insert([{ answers: memoryAnswers }]);
+      .insert([
+        {
+          answers: memoryAnswers
+        }
+      ]);
 
-    if (error) throw error;
+    if (error) {
+      throw error;
+    }
 
-    showSection("finalScreen");
+    status.textContent = "Our memory has been saved! 💗";
+
     heartBurst();
 
-  } catch (error) {
-    console.error("Saving error:", error);
-    status.textContent = "Oops! The memory couldn't be saved. Please try again. ❤️";
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Try saving again 💗";
+    showSection("finalScreen");
+
   }
+
+  catch (error) {
+
+    console.error("Supabase saving error:", error);
+
+    status.textContent =
+      "Oops! Couldn't save your memory. Please try again. ❤️";
+
+    submitBtn.disabled = false;
+
+    submitBtn.textContent = "Try saving again 💗";
+
+    isSaving = false;
+
+  }
+
 }
 
+
+// ==================================
+// HEART ANIMATION
+// ==================================
+
 function heartBurst() {
+
   const symbols = ["💗", "💕", "❤️", "💖", "♡"];
 
   for (let i = 0; i < 22; i++) {
+
     const heart = document.createElement("span");
-    heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
 
     heart.style.position = "fixed";
+
     heart.style.left = Math.random() * 100 + "vw";
+
     heart.style.bottom = "-30px";
-    heart.style.fontSize = (15 + Math.random() * 22) + "px";
+
+    heart.style.fontSize =
+      (15 + Math.random() * 22) + "px";
+
     heart.style.zIndex = "10";
+
     heart.style.pointerEvents = "none";
-    heart.style.transition = "transform 3s ease, opacity 3s ease";
+
+    heart.style.transition =
+      "transform 3s ease, opacity 3s ease";
 
     document.body.appendChild(heart);
 
     requestAnimationFrame(() => {
+
       heart.style.transform =
-        `translateY(-${window.innerHeight + 100}px) rotate(${Math.random()*360}deg)`;
+        `translateY(-${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`;
+
       heart.style.opacity = "0";
+
     });
 
-    setTimeout(() => heart.remove(), 3100);
+    setTimeout(() => {
+      heart.remove();
+    }, 3100);
+
   }
+
 }
 
-// Gentle floating background hearts
+
+// ==================================
+// FLOATING BACKGROUND HEARTS
+// ==================================
+
 const ambient = document.getElementById("ambient");
 
 setInterval(() => {
+
   const heart = document.createElement("span");
-  heart.textContent = Math.random() > .5 ? "♡" : "♥";
+
+  heart.textContent = Math.random() > 0.5 ? "♡" : "♥";
+
   heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (12 + Math.random() * 20) + "px";
-  heart.style.animationDuration = (8 + Math.random() * 8) + "s";
+
+  heart.style.fontSize =
+    (12 + Math.random() * 20) + "px";
+
+  heart.style.animationDuration =
+    (8 + Math.random() * 8) + "s";
 
   ambient.appendChild(heart);
-  setTimeout(() => heart.remove(), 17000);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 17000);
+
 }, 900);
+
 </script>
 
 </body>
