@@ -91,6 +91,10 @@ button {
 #yesBtn {
   background: linear-gradient(135deg, #ff80aa, #e9578b);
   color: white;
+  position: absolute;
+  left: 12%;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 2;
 }
 
@@ -98,9 +102,9 @@ button {
   background: white;
   color: #d65f8a;
   position: absolute;
-  left: 58%;
+  left: 65%;
   top: 50%;
-  transform: translate(-50%, -50%);
+  transform: translateY(-50%);
   z-index: 3;
 }
 
@@ -169,8 +173,15 @@ function moveNoButton() {
   const maxX = area.clientWidth - noBtn.offsetWidth;
   const maxY = area.clientHeight - noBtn.offsetHeight;
 
-  const x = Math.random() * Math.max(0, maxX);
-  const y = Math.random() * Math.max(0, maxY);
+  let x, y;
+
+  do {
+    x = Math.random() * maxX;
+    y = Math.random() * maxY;
+  } while (
+    Math.abs(x - noBtn.offsetLeft) < 100 &&
+    Math.abs(y - noBtn.offsetTop) < 50
+  );
 
   noBtn.style.left = x + "px";
   noBtn.style.top = y + "px";
