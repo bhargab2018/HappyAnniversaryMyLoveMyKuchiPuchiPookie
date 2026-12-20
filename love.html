@@ -222,6 +222,17 @@ h1 {
 </div>
 
 <script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = https://grewhqhdluugwzuytscc.supabase.co/rest/v1/
+const SUPABASE_KEY = sb_publishable_r5Cjix8j2NAbcG-g_U4ZHg_ven2ePsn
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 const questions = [
   {
     question: "Who is more dramatic between us? 😂",
@@ -267,6 +278,7 @@ const questions = [
 
 let currentQuestion = 0;
 let selectedAnswer = null;
+let selectedAnswers = [];
 
 const questionText = document.getElementById("questionText");
 const answersBox = document.getElementById("answers");
@@ -296,6 +308,7 @@ function showQuestion() {
 
     button.onclick = () => {
       selectedAnswer = answer;
+      selectedAnswers[currentQuestion] = answer;
 
       document.querySelectorAll(".answer-btn").forEach(btn => {
         btn.classList.remove("selected");
@@ -310,25 +323,45 @@ function showQuestion() {
 
   nextBtn.textContent =
     currentQuestion === questions.length - 1
-      ? "Finish Our Quiz 💖"
+      ? "Submit My Answers 💌"
       : "Next Question 💗";
 }
 
-function nextQuestion() {
+async function nextQuestion() {
   if (selectedAnswer === null) return;
 
   if (currentQuestion < questions.length - 1) {
     currentQuestion++;
     showQuestion();
-  } else {
-    document.getElementById("quizScreen").classList.add("hidden");
-    document.getElementById("finishScreen").classList.remove("hidden");
-    progressFill.style.width = "100%";
+    return;
   }
+
+  nextBtn.disabled = true;
+  nextBtn.textContent = "Saving your answers... 💗";
+
+  const answersToSave = questions.map((q, index) => ({
+    question: q.question,
+    answer: selectedAnswers[index]
+  }));
+
+  const { error } = await supabaseClient
+    .from("love_quiz_responses")
+    .insert([{ answers: answersToSave }]);
+
+  if (error) {
+    console.error("Submission error:", error);
+    alert("Oops! Your answers could not be saved. Please try again.");
+    nextBtn.disabled = false;
+    nextBtn.textContent = "Try Again 💗";
+    return;
+  }
+
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("finishScreen").classList.remove("hidden");
+  progressFill.style.width = "100%";
 }
 
 function goToSurprise() {
-  // Change this to the next page's filename when you create it.
   window.location.href = "final.html";
 }
 
@@ -336,13 +369,14 @@ function goToSurprise() {
 function createHeart() {
   const heart = document.createElement("div");
   heart.className = "heart";
-  heart.textContent = ["💗", "💕", "💖", "❤️"][Math.floor(Math.random() * 4)];
+  heart.textContent = ["💗", "💕", "💖", "❤️"][
+    Math.floor(Math.random() * 4)
+  ];
   heart.style.left = Math.random() * 100 + "vw";
   heart.style.fontSize = (14 + Math.random() * 22) + "px";
   heart.style.animationDuration = (5 + Math.random() * 5) + "s";
 
   document.body.appendChild(heart);
-
   setTimeout(() => heart.remove(), 10000);
 }
 
