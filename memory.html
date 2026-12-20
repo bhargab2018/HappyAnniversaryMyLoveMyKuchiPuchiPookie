@@ -218,6 +218,15 @@ button {
   transform: none;
 }
 
+.next-love-btn {
+  background: linear-gradient(135deg, #c17b96, #8d4e69);
+  padding: 15px 23px;
+  font-size: 13px;
+  line-height: 1.8;
+  box-shadow: 0 9px 25px rgba(141,78,105,.25);
+  animation: heartbeat 1.8s infinite;
+}
+
 .reaction {
   min-height: 44px;
   font-size: 13px;
@@ -286,7 +295,7 @@ textarea {
 
 @keyframes heartbeat {
   50% {
-    transform: scale(1.18);
+    transform: scale(1.12);
   }
 }
 
@@ -296,6 +305,15 @@ textarea {
   font-size: 10px;
   margin-top: 20px;
   letter-spacing: 1px;
+}
+
+.final-note {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: #956477;
+  line-height: 1.8;
+  margin-top: 15px;
 }
 
 @media(max-width:380px) {
@@ -309,6 +327,10 @@ textarea {
 
   h2 {
     font-size: 24px;
+  }
+
+  .next-love-btn {
+    padding: 13px 17px;
   }
 }
 
@@ -368,7 +390,6 @@ textarea {
 
   <div class="photo-frame">
 
-    <!-- YOUR PHOTO -->
     <img
       src="MyFavMemory.png"
       alt="Our special memory"
@@ -527,6 +548,26 @@ textarea {
     Thank you for being part of my favourite memories.
   </p>
 
+  <div class="line"></div>
+
+  <p class="final-note">
+    But wait... who said our little journey was over? 🙈
+  </p>
+
+  <div class="big-heart">🥹💗</div>
+
+  <!-- THE REQUESTED NEXT WEBSITE BUTTON -->
+  <button
+    class="main-btn next-love-btn"
+    onclick="goToNextWebsite()"
+  >
+    Itni jaldi nhi jaane dunga meri jaan 😋 →
+  </button>
+
+  <p class="small-note">
+    There's still something waiting for you... ❤️
+  </p>
+
 </section>
 
 </div>
@@ -552,11 +593,7 @@ const SUPABASE_KEY =
 
 let supabaseClient = null;
 
-if (
-  window.supabase &&
-  SUPABASE_URL.startsWith("https://") &&
-  SUPABASE_KEY.length > 20
-) {
+if (window.supabase) {
   try {
     supabaseClient = window.supabase.createClient(
       SUPABASE_URL,
@@ -565,6 +602,27 @@ if (
   } catch (error) {
     console.error("Supabase initialization error:", error);
   }
+}
+
+
+// ==================================
+// NEXT WEBSITE URL
+// ==================================
+
+const NEXT_WEBSITE_URL = "YOUR-NEXT-WEBSITE-URL";
+
+function goToNextWebsite() {
+
+  if (
+    !NEXT_WEBSITE_URL ||
+    NEXT_WEBSITE_URL === "YOUR-NEXT-WEBSITE-URL"
+  ) {
+    alert("Add the next website URL in the code first! ❤️");
+    return;
+  }
+
+  window.location.href = NEXT_WEBSITE_URL;
+
 }
 
 
@@ -598,8 +656,8 @@ function showSection(id) {
       behavior: "smooth"
     });
   }
-}
 
+}
 
 function startMemory() {
   showSection("chapter1");
@@ -655,11 +713,8 @@ function chooseMemory(answer, button) {
 
 }
 
-
 function goToDate() {
-
   showSection("chapter2");
-
 }
 
 
@@ -706,9 +761,7 @@ async function saveMemory() {
 
   if (!supabaseClient) {
 
-    alert(
-      "Supabase connection is unavailable. Please check your internet connection and configuration."
-    );
+    alert("Supabase connection is unavailable. Please check your internet connection.");
 
     return;
 
@@ -760,8 +813,6 @@ async function saveMemory() {
     if (error) {
       throw error;
     }
-
-    status.textContent = "Our memory has been saved! 💗";
 
     heartBurst();
 
