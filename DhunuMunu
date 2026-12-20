@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Love Story ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fff0f3, #fce1e8, #fff5f0);
+  font-family: 'Poppins', sans-serif;
+  color: #84445b;
+  text-align: center;
+}
+
+.container {
+  padding: 25px;
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  z-index: 2;
+}
+
+.small {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #bd8298;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 12vw, 75px);
+  font-weight: normal;
+  margin: 15px 0;
+  color: #b85c7b;
+}
+
+.subtitle {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #93677a;
+  margin-bottom: 30px;
+}
+
+.envelope {
+  width: 155px;
+  height: 110px;
+  margin: 35px auto;
+  background: #e9a6bb;
+  position: relative;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 12px 25px #c77c9640;
+  transition: transform .4s;
+}
+
+.envelope:hover {
+  transform: translateY(-8px);
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 77px solid transparent;
+  border-right: 78px solid transparent;
+  border-top: 65px solid #d985a3;
+  z-index: 2;
+}
+
+.heart {
+  position: absolute;
+  top: 39px;
+  left: 65px;
+  font-size: 28px;
+  z-index: 3;
+}
+
+button {
+  border: none;
+  background: #c76b8b;
+  color: white;
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-family: 'Poppins';
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 7px 18px #bd77904a;
+  transition: .3s;
+}
+
+button:hover {
+  background: #a94f70;
+  transform: scale(1.05);
+}
+
+.footer {
+  font-size: 11px;
+  margin-top: 35px;
+  color: #bd8298;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  animation: floatUp linear infinite;
+  opacity: .5;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="small">A little something for you</div>
+
+  <h1>Our Love Story</h1>
+
+  <p class="subtitle">
+    Two years ago, something beautiful began.<br>
+    And if I could go back, I'd still choose that day.<br>
+    I'd still choose you. ❤️
+  </p>
+
+  <div class="envelope" onclick="openStory()">
+    <div class="heart">❤️</div>
+  </div>
+
+  <p class="subtitle">
+    Someone has made something special for you...
+  </p>
+
+  <button onclick="openStory()">
+    Open Your Surprise 💌
+  </button>
+
+  <div class="footer">
+    MADE WITH LOVE, JUST FOR YOU ♡
+  </div>
+
+</div>
+
+<script>
+function openStory() {
+  // Change this to the next page's filename
+  window.location.href = "story.html";
+}
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "floating";
+  heart.innerHTML = ["♡", "♥", "💕", "💗"][
+    Math.floor(Math.random() * 4)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
