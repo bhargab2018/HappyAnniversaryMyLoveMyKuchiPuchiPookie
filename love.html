@@ -8,9 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -162,9 +160,7 @@ h1 {
   50% { transform: scale(1.05); }
 }
 
-.hidden {
-  display: none;
-}
+.hidden { display: none; }
 
 .final-message {
   color: #a74368;
@@ -192,6 +188,7 @@ h1 {
     <p class="subtitle">Let's see how well you know our little world 🥹</p>
 
     <div class="progress-text" id="progressText">Question 1 of 10 💕</div>
+
     <div class="progress-bg">
       <div class="progress-fill" id="progressFill"></div>
     </div>
@@ -207,6 +204,7 @@ h1 {
   <div id="finishScreen" class="hidden">
     <div class="big-heart">💖</div>
     <h1>You Did It!</h1>
+
     <p class="final-message">
       Awww, my pookie! 🥹💕<br>
       Thank you for being a part of my little world.<br>
@@ -221,18 +219,22 @@ h1 {
 
 </div>
 
-<script>
+<!-- Supabase library: only ONE script tag here -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = https://grewhqhdluugwzuytscc.supabase.co/rest/v1/
-const SUPABASE_KEY = sb_publishable_r5Cjix8j2NAbcG-g_U4ZHg_ven2ePsn
+
+// YOUR SUPABASE DETAILS
+const SUPABASE_URL = "https://grewhqhdluugwzuytscc.supabase.co";
+
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
+// QUIZ QUESTIONS
 const questions = [
   {
     question: "Who is more dramatic between us? 😂",
@@ -293,6 +295,7 @@ function showQuestion() {
   const q = questions[currentQuestion];
 
   questionText.textContent = q.question;
+
   progressText.textContent =
     `Question ${currentQuestion + 1} of ${questions.length} 💕`;
 
@@ -303,6 +306,7 @@ function showQuestion() {
 
   q.answers.forEach(answer => {
     const button = document.createElement("button");
+
     button.className = "answer-btn";
     button.textContent = answer;
 
@@ -344,45 +348,56 @@ async function nextQuestion() {
     answer: selectedAnswers[index]
   }));
 
-  const { error } = await supabaseClient
-    .from("love_quiz_responses")
-    .insert([{ answers: answersToSave }]);
+  try {
+    const { error } = await supabaseClient
+      .from("love_quiz_responses")
+      .insert([{ answers: answersToSave }]);
 
-  if (error) {
+    if (error) throw error;
+
+    document.getElementById("quizScreen").classList.add("hidden");
+    document.getElementById("finishScreen").classList.remove("hidden");
+
+    progressFill.style.width = "100%";
+
+  } catch (error) {
     console.error("Submission error:", error);
-    alert("Oops! Your answers could not be saved. Please try again.");
+
+    alert("Oops! Answers could not be saved. Please try again.");
+
     nextBtn.disabled = false;
     nextBtn.textContent = "Try Again 💗";
-    return;
   }
-
-  document.getElementById("quizScreen").classList.add("hidden");
-  document.getElementById("finishScreen").classList.remove("hidden");
-  progressFill.style.width = "100%";
 }
 
 function goToSurprise() {
   window.location.href = "final.html";
 }
 
-// Floating hearts
+// FLOATING HEARTS
 function createHeart() {
   const heart = document.createElement("div");
+
   heart.className = "heart";
+
   heart.textContent = ["💗", "💕", "💖", "❤️"][
     Math.floor(Math.random() * 4)
   ];
+
   heart.style.left = Math.random() * 100 + "vw";
   heart.style.fontSize = (14 + Math.random() * 22) + "px";
   heart.style.animationDuration = (5 + Math.random() * 5) + "s";
 
   document.body.appendChild(heart);
+
   setTimeout(() => heart.remove(), 10000);
 }
 
 setInterval(createHeart, 500);
 
+// START QUIZ
 showQuestion();
+
 </script>
 
 </body>
