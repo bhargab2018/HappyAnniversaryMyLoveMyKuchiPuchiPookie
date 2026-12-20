@@ -1,1 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Love Puzzle 💗</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 25px 12px 45px;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffe5ed, #fff5e9, #fce1ed);
+  color: #81465e;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 470px;
+  margin: auto;
+  padding: 24px 15px;
+  background: rgba(255,255,255,0.78);
+  border-radius: 25px;
+  box-shadow: 0 10px 35px rgba(180,91,125,0.15);
+  border: 1px solid white;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 29px;
+  color: #d45d8b;
+  margin: 5px 0 8px;
+}
+
+.subtitle {
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.stat {
+  background: #fff0f5;
+  padding: 10px 8px;
+  border-radius: 14px;
+  flex: 1;
+  font-size: 12px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 19px;
+  color: #d45d8b;
+}
+
+#puzzle {
+  width: min(88vw, 360px);
+  height: min(88vw, 360px);
+  margin: 18px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+  padding: 5px;
+  background: #f4b5cb;
+  border-radius: 17px;
+  box-shadow: 0 5px 18px rgba(170,75,110,0.18);
+}
+
+.tile {
+  border: 2px solid white;
+  border-radius: 9px;
+  background-image: url("puzzlephoto.png");
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+  cursor: grab;
+  touch-action: manipulation;
+  transition: transform 0.15s, border 0.15s;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tile:active {
+  cursor: grabbing;
+}
+
+.tile.selected {
+  border: 4px solid #e23e80;
+  transform: scale(0.94);
+  box-shadow: 0 0 12px #e23e80;
+}
+
+.tile.correct {
+  border-color: #a5d6a7;
+}
+
+.tile.dragging {
+  opacity: 0.45;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 18px 0;
+}
+
+button {
+  border: none;
+  border-radius: 25px;
+  padding: 12px 17px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  max-width: 100%;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.main-btn {
+  background: linear-gradient(135deg, #e879a5, #d94e83);
+  color: white;
+  box-shadow: 0 5px 12px rgba(217,78,131,0.2);
+}
+
+.secondary-btn {
+  background: #fff0f5;
+  color: #bd527c;
+  border: 1px solid #f2bfd1;
+}
+
+.instruction {
+  font-size: 12px;
+  color: #a56b83;
+  line-height: 1.8;
+}
+
+#photoPreview {
+  display: none;
+  width: min(75vw, 300px);
+  margin: 12px auto;
+  border: 5px solid white;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+}
+
+#photoError {
+  display: none;
+  color: #c03966;
+  font-size: 12px;
+  padding: 10px;
+}
+
+#success {
+  display: none;
+  padding: 18px 8px;
+  animation: appear 0.7s ease;
+}
+
+#success h2 {
+  font-family: 'Pacifico', cursive;
+  font-size: 27px;
+  color: #d94e83;
+}
+
+#success p {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+#secretLove {
+  display: none;
+  margin-top: 22px;
+  background: #fff0f6;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px dashed #e879a5;
+  animation: appear 0.7s ease;
+}
+
+#secretLove h2 {
+  font-family: 'Pacifico', cursive;
+  color: #d94e83;
+  font-size: 25px;
+}
+
+#secretLove p {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  z-index: 10;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Our Little Love Puzzle 🧩</h1>
+
+  <p class="subtitle">
+    A little challenge for my favourite person. 💗<br>
+    Put our memories back together, one piece at a time!
+  </p>
+
+  <!-- PUZZLE GAME -->
+
+  <div id="game">
+
+    <div class="stats">
+
+      <div class="stat">
+        MOVES
+        <strong id="moves">0</strong>
+      </div>
+
+      <div class="stat">
+        CORRECT PIECES
+        <strong id="correct">0/9</strong>
+      </div>
+
+    </div>
+
+    <img
+      id="photoPreview"
+      src="puzzlephoto.png"
+      alt="Our original photo"
+    >
+
+    <div id="puzzle"></div>
+
+    <p class="instruction">
+      💡 Tap one piece and then another to swap them.<br>
+      You can also drag pieces to rearrange them!
+    </p>
+
+    <div class="controls">
+
+      <button class="main-btn" onclick="shufflePuzzle()">
+        Shuffle 🔀
+      </button>
+
+      <button class="secondary-btn" onclick="toggleHint()">
+        Hint 💡
+      </button>
+
+    </div>
+
+    <p id="photoError">
+      Photo not found! Please upload puzzlephoto.png
+      into the same folder as puzzle.html.
+    </p>
+
+  </div>
+
+  <!-- COMPLETION SCREEN -->
+
+  <div id="success">
+
+    <div style="font-size:55px;">
+      💗🥹💗
+    </div>
+
+    <h2>You did it, meri jaan!</h2>
+
+    <p>
+      You put every little piece back together!<br>
+      Just like the beautiful memories we have made. ❤️
+    </p>
+
+    <p>
+      From <b>18 December 2024</b> to forever...<br>
+      Every memory with you is my favourite. 🥰
+    </p>
+
+    <div style="font-size:35px;">
+      💞 💕 💖
+    </div>
+
+    <br>
+
+    <button class="main-btn" onclick="playAgain()">
+      Let's do it again! 🧩
+    </button>
+
+    <br><br>
+
+    <!-- SPECIAL BUTTON -->
+
+    <button class="secondary-btn" onclick="showSecretLove()">
+      Main aapko itni jaldi nahi jaane dunga 🤪❤️
+    </button>
+
+    <!-- SECRET LOVE LETTER -->
+
+    <div id="secretLove">
+
+      <div style="font-size:45px;">
+        💌🥹
+      </div>
+
+      <h2>
+        Oye meri favourite insaan!
+      </h2>
+
+      <p>
+        Kya laga? Puzzle complete karte hi chhutti mil jayegi? 😂
+        <br><br>
+
+        Itni aasani se nahi, madam! 🤭
+        <br><br>
+
+        Mere paas abhi bhi hazaaron memories hain
+        aur un sab mein meri favourite memory...
+        <br><br>
+
+        <b>YOU. ❤️</b>
+        <br><br>
+
+        Thank you for being my happiness.
+        I want to keep making beautiful memories
+        with you, one day at a time. 🥰
+        <br><br>
+
+        <b>Abhi toh meri taraf se surprises baaki hain! 😋</b>
+      </p>
+
+      <div style="font-size:35px;">
+        💗 💞 💗
+      </div>
+
+      <p>
+        P.S. Aapko abhi aur bhi surprises milne wale hain! 🤫
+      </p>
+
+      <!-- NEXT WEBSITE BUTTON -->
+
+      <button class="main-btn" onclick="goToMore()">
+        Abhi aur bhi baaki hai, meri jaan 👉👈💗
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const puzzle = document.getElementById("puzzle");
+
+let pieces = [];
+let selectedTile = null;
+let moves = 0;
+let hintVisible = false;
+let completed = false;
+
+/* CHECK PHOTO */
+
+const photo = new Image();
+
+photo.onload = function() {
+  document.getElementById("photoError").style.display = "none";
+};
+
+photo.onerror = function() {
+  document.getElementById("photoError").style.display = "block";
+};
+
+photo.src = "puzzlephoto.png";
+
+/* CREATE PUZZLE */
+
+function createPuzzle() {
+
+  pieces = [];
+
+  for (let i = 0; i < 9; i++) {
+    pieces.push(i);
+  }
+
+  renderPuzzle();
+}
+
+/* DISPLAY PUZZLE PIECES */
+
+function renderPuzzle() {
+
+  puzzle.innerHTML = "";
+
+  pieces.forEach((piece, index) => {
+
+    const tile = document.createElement("div");
+
+    tile.className = "tile";
+    tile.dataset.piece = piece;
+    tile.draggable = true;
+
+    const row = Math.floor(piece / 3);
+    const col = piece % 3;
+
+    tile.style.backgroundPosition =
+      `${col * 50}% ${row * 50}%`;
+
+    if (piece === index) {
+      tile.classList.add("correct");
+    }
+
+    tile.addEventListener("click", function() {
+      selectTile(tile);
+    });
+
+    /* DRAG AND DROP */
+
+    tile.addEventListener("dragstart", function(event) {
+
+      if (completed) {
+        event.preventDefault();
+        return;
+      }
+
+      selectedTile = tile;
+      tile.classList.add("dragging");
+
+      event.dataTransfer.setData(
+        "text/plain",
+        tile.dataset.piece
+      );
+
+      event.dataTransfer.effectAllowed = "move";
+    });
+
+    tile.addEventListener("dragend", function() {
+      tile.classList.remove("dragging");
+    });
+
+    tile.addEventListener("dragover", function(event) {
+      event.preventDefault();
+    });
+
+    tile.addEventListener("drop", function(event) {
+
+      event.preventDefault();
+
+      if (selectedTile && selectedTile !== tile) {
+        swapTiles(selectedTile, tile);
+      }
+
+      selectedTile = null;
+    });
+
+    puzzle.appendChild(tile);
+
+  });
+
+  updateStats();
+}
+
+/* TAP TO SELECT */
+
+function selectTile(tile) {
+
+  if (completed) return;
+
+  if (!selectedTile) {
+
+    selectedTile = tile;
+    tile.classList.add("selected");
+
+    return;
+  }
+
+  if (selectedTile === tile) {
+
+    tile.classList.remove("selected");
+    selectedTile = null;
+
+    return;
+  }
+
+  swapTiles(selectedTile, tile);
+  selectedTile = null;
+}
+
+/* SWAP PIECES */
+
+function swapTiles(first, second) {
+
+  if (completed) return;
+
+  const firstIndex = pieces.indexOf(
+    Number(first.dataset.piece)
+  );
+
+  const secondIndex = pieces.indexOf(
+    Number(second.dataset.piece)
+  );
+
+  if (firstIndex === -1 || secondIndex === -1) return;
+
+  [
+    pieces[firstIndex],
+    pieces[secondIndex]
+  ] = [
+    pieces[secondIndex],
+    pieces[firstIndex]
+  ];
+
+  moves++;
+
+  selectedTile = null;
+
+  renderPuzzle();
+  checkCompletion();
+}
+
+/* UPDATE COUNTERS */
+
+function updateStats() {
+
+  let correctCount = 0;
+
+  pieces.forEach((piece, index) => {
+
+    if (piece === index) {
+      correctCount++;
+    }
+
+  });
+
+  document.getElementById("moves").textContent = moves;
+
+  document.getElementById("correct").textContent =
+    correctCount + "/9";
+}
+
+/* SHUFFLE */
+
+function shufflePuzzle() {
+
+  completed = false;
+  moves = 0;
+  selectedTile = null;
+
+  document.getElementById("success").style.display = "none";
+  document.getElementById("game").style.display = "block";
+  document.getElementById("secretLove").style.display = "none";
+
+  hintVisible = false;
+
+  document.getElementById("photoPreview").style.display = "none";
+
+  do {
+
+    for (let i = pieces.length - 1; i > 0; i--) {
+
+      const j = Math.floor(Math.random() * (i + 1));
+
+      [
+        pieces[i],
+        pieces[j]
+      ] = [
+        pieces[j],
+        pieces[i]
+      ];
+
+    }
+
+  } while (
+    pieces.every((piece, index) => piece === index)
+  );
+
+  renderPuzzle();
+}
+
+/* HINT BUTTON */
+
+function toggleHint() {
+
+  const preview = document.getElementById("photoPreview");
+
+  hintVisible = !hintVisible;
+
+  preview.style.display =
+    hintVisible ? "block" : "none";
+}
+
+/* CHECK COMPLETION */
+
+function checkCompletion() {
+
+  const isComplete = pieces.every(
+    (piece, index) => piece === index
+  );
+
+  if (isComplete) {
+
+    completed = true;
+
+    setTimeout(function() {
+
+      document.getElementById("game").style.display = "none";
+
+      document.getElementById("success").style.display = "block";
+
+      heartShower();
+
+    }, 350);
+
+  }
+}
+
+/* HEART SHOWER */
+
+function heartShower() {
+
+  const hearts = [
+    "💗",
+    "💕",
+    "💖",
+    "❤️",
+    "💘",
+    "💓"
+  ];
+
+  for (let i = 0; i < 45; i++) {
+
+    setTimeout(function() {
+
+      const heart = document.createElement("span");
+
+      heart.className = "heart";
+
+      heart.textContent =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left =
+        Math.random() * 100 + "vw";
+
+      heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+      heart.style.animationDuration =
+        (3 + Math.random() * 3) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(function() {
+        heart.remove();
+      }, 6500);
+
+    }, i * 80);
+
+  }
+}
+
+/* SPECIAL BUTTON: SECRET LOVE LETTER */
+
+function showSecretLove() {
+
+  const secret = document.getElementById("secretLove");
+
+  secret.style.display = "block";
+
+  heartShower();
+
+  secret.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+}
+
+/* PLAY AGAIN */
+
+function playAgain() {
+
+  document.getElementById("success").style.display = "none";
+
+  document.getElementById("game").style.display = "block";
+
+  shufflePuzzle();
+
+}
+
+/* NEXT WEBSITE: MORE.HTML */
+
+function goToMore() {
+
+  window.location.href = "more.html";
+
+}
+
+/* START GAME */
+
+createPuzzle();
+shufflePuzzle();
+
+</script>
+
+</body>
+</html>
