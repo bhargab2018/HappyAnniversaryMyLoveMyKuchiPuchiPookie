@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Love Quiz 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffe0ec, #fff0f5, #ffd6e7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: floatUp 7s linear infinite;
+  pointer-events: none;
+  opacity: .6;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.quiz-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255,255,255,.88);
+  padding: 30px 22px;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 10px 35px #e7548050;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: #e75480;
+  font-size: 30px;
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  color: #a45b77;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.progress-text {
+  color: #d64f80;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.progress-bg {
+  height: 12px;
+  background: #ffe0eb;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff8fb1, #e75480);
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+.question {
+  color: #873b5a;
+  font-size: 19px;
+  font-weight: 600;
+  min-height: 65px;
+  margin-bottom: 20px;
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.answer-btn {
+  width: 100%;
+  padding: 13px;
+  border: 2px solid #ffc1d5;
+  border-radius: 18px;
+  background: #fff5f8;
+  color: #a74368;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.answer-btn:hover {
+  background: #ffe0eb;
+  transform: scale(1.02);
+}
+
+.answer-btn.selected {
+  background: #ffb5cc;
+  border-color: #e75480;
+  color: #782b4a;
+  font-weight: 700;
+}
+
+.next-btn, .extra-btn {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 24px;
+  margin-top: 23px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.next-btn {
+  background: linear-gradient(135deg, #ff80aa, #e75480);
+  color: white;
+  box-shadow: 0 5px 12px #e7548050;
+}
+
+.next-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.extra-btn {
+  display: block;
+  margin: 20px auto 0;
+  background: #fff0f5;
+  border: 2px solid #ff9fbd;
+  color: #d74779;
+  font-size: 14px;
+  animation: softPulse 1.5s infinite;
+}
+
+@keyframes softPulse {
+  50% { transform: scale(1.05); }
+}
+
+.hidden {
+  display: none;
+}
+
+.final-message {
+  color: #a74368;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.big-heart {
+  font-size: 55px;
+  animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-card">
+
+  <div id="quizScreen">
+    <h1>Our Little Love Quiz 💗</h1>
+    <p class="subtitle">Let's see how well you know our little world 🥹</p>
+
+    <div class="progress-text" id="progressText">Question 1 of 10 💕</div>
+    <div class="progress-bg">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="question" id="questionText"></div>
+    <div class="answers" id="answers"></div>
+
+    <button class="next-btn" id="nextBtn" disabled onclick="nextQuestion()">
+      Next Question 💗
+    </button>
+  </div>
+
+  <div id="finishScreen" class="hidden">
+    <div class="big-heart">💖</div>
+    <h1>You Did It!</h1>
+    <p class="final-message">
+      Awww, my pookie! 🥹💕<br>
+      Thank you for being a part of my little world.<br>
+      No matter what your answers were,<br>
+      you're always my favourite person. ❤️
+    </p>
+
+    <button class="extra-btn" onclick="goToSurprise()">
+      Aapke liye kuch aur bhi 👉👈
+    </button>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    question: "Who is more dramatic between us? 😂",
+    answers: ["Me 🙈", "You 🤭", "Both of us 😂"]
+  },
+  {
+    question: "What's my favourite thing about us? 💕",
+    answers: ["Our conversations 🥹", "Our silly moments 😂", "The way we care ❤️"]
+  },
+  {
+    question: "If I'm upset, what would make me smile? 🥺",
+    answers: ["A tight hug 🤗", "Your silly jokes 😂", "A thousand kisses 😘"]
+  },
+  {
+    question: "Who falls asleep first during late-night calls? 🌙",
+    answers: ["You 😴", "Me 😂", "Neither, we talk forever 💗"]
+  },
+  {
+    question: "Which memory would I love to relive? 🥹",
+    answers: ["The day we met ❤️", "Our first special moment 💕", "Our happiest day 🫶"]
+  },
+  {
+    question: "Who usually says sorry first? 🙈",
+    answers: ["Me 🥺", "You 😚", "Whoever misses the other first 💗"]
+  },
+  {
+    question: "If I suddenly appeared in front of you... 🥹",
+    answers: ["Run and hug you 🤗", "Happy tears 😭", "Kiss you a hundred times 😘"]
+  },
+  {
+    question: "What's our most important relationship ingredient? 💞",
+    answers: ["Trust 🤝", "Love ❤️", "Understanding 🫶"]
+  },
+  {
+    question: "How long should our love story last? 💍",
+    answers: ["Forever ♾️", "Until my last breath ❤️", "In every lifetime 🥹"]
+  },
+  {
+    question: "Will you keep choosing me every day? 🥺",
+    answers: ["Always and forever 💗", "A million times YES 😘", "There's no other choice ❤️"]
+  }
+];
+
+let currentQuestion = 0;
+let selectedAnswer = null;
+
+const questionText = document.getElementById("questionText");
+const answersBox = document.getElementById("answers");
+const nextBtn = document.getElementById("nextBtn");
+const progressText = document.getElementById("progressText");
+const progressFill = document.getElementById("progressFill");
+
+function showQuestion() {
+  selectedAnswer = null;
+  nextBtn.disabled = true;
+
+  const q = questions[currentQuestion];
+
+  questionText.textContent = q.question;
+  progressText.textContent =
+    `Question ${currentQuestion + 1} of ${questions.length} 💕`;
+
+  progressFill.style.width =
+    `${(currentQuestion / questions.length) * 100}%`;
+
+  answersBox.innerHTML = "";
+
+  q.answers.forEach(answer => {
+    const button = document.createElement("button");
+    button.className = "answer-btn";
+    button.textContent = answer;
+
+    button.onclick = () => {
+      selectedAnswer = answer;
+
+      document.querySelectorAll(".answer-btn").forEach(btn => {
+        btn.classList.remove("selected");
+      });
+
+      button.classList.add("selected");
+      nextBtn.disabled = false;
+    };
+
+    answersBox.appendChild(button);
+  });
+
+  nextBtn.textContent =
+    currentQuestion === questions.length - 1
+      ? "Finish Our Quiz 💖"
+      : "Next Question 💗";
+}
+
+function nextQuestion() {
+  if (selectedAnswer === null) return;
+
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    showQuestion();
+  } else {
+    document.getElementById("quizScreen").classList.add("hidden");
+    document.getElementById("finishScreen").classList.remove("hidden");
+    progressFill.style.width = "100%";
+  }
+}
+
+function goToSurprise() {
+  // Change this to the next page's filename when you create it.
+  window.location.href = "final.html";
+}
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = ["💗", "💕", "💖", "❤️"][Math.floor(Math.random() * 4)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (14 + Math.random() * 22) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+
+showQuestion();
+</script>
+
+</body>
+</html>
