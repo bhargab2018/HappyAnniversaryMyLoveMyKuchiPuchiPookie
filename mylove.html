@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Favourite Person ❤️</title>
+<title>Aap Aur Main ❤️</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
@@ -22,22 +22,11 @@ body {
     color: #713b55;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-        radial-gradient(circle at 15% 20%, #ffffffa8, transparent 30%),
-        radial-gradient(circle at 85% 80%, #ffc5d5a0, transparent 35%);
-    pointer-events: none;
-    z-index: -1;
-}
-
 .page {
     display: none;
     min-height: 100vh;
     width: 100%;
-    padding: 30px 18px;
+    padding: 85px 18px 30px;
     align-items: center;
     justify-content: center;
     text-align: center;
@@ -51,14 +40,8 @@ body::before {
 }
 
 @keyframes pageAppear {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .container {
@@ -66,10 +49,10 @@ body::before {
     max-width: 650px;
     margin: auto;
     padding: 35px 24px;
-    background: rgba(255,255,255,0.72);
-    border: 1px solid rgba(255,255,255,0.9);
+    background: rgba(255,255,255,0.78);
+    border: 1px solid white;
     border-radius: 28px;
-    box-shadow: 0 15px 45px rgba(183, 91, 126, 0.15);
+    box-shadow: 0 15px 45px rgba(183,91,126,0.15);
     backdrop-filter: blur(12px);
 }
 
@@ -102,13 +85,12 @@ p {
 }
 
 @keyframes gentleBeat {
-    0%, 100% { transform: scale(1); }
+    0%,100% { transform: scale(1); }
     50% { transform: scale(1.12); }
 }
 
 .main-btn {
     border: none;
-    outline: none;
     padding: 14px 28px;
     margin-top: 20px;
     border-radius: 40px;
@@ -126,15 +108,10 @@ p {
 
 .main-btn:hover {
     transform: translateY(-3px) scale(1.03);
-    box-shadow: 0 12px 25px rgba(217,78,131,0.4);
 }
 
 .main-btn:active {
     transform: scale(0.97);
-}
-
-.secondary-btn {
-    background: linear-gradient(135deg, #bd83a5, #a65f89);
 }
 
 .small-note {
@@ -143,7 +120,26 @@ p {
     margin-top: 18px;
 }
 
-/* Floating photo hearts */
+/* MUSIC BUTTON */
+
+#musicButton {
+    position: fixed;
+    top: 14px;
+    right: 12px;
+    z-index: 20;
+    border: 1px solid white;
+    border-radius: 30px;
+    padding: 11px 15px;
+    background: linear-gradient(135deg, #ed80a8, #d94e83);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow: 0 5px 18px #c75b8540;
+    cursor: pointer;
+}
+
+/* FLOATING PHOTO HEARTS */
 
 #photoShower {
     position: fixed;
@@ -160,7 +156,7 @@ p {
     height: 115px;
     opacity: 0;
     animation: heartRise linear forwards;
-    filter: drop-shadow(0 5px 12px rgba(205, 77, 130, 0.25));
+    filter: drop-shadow(0 5px 12px rgba(205,77,130,0.25));
 }
 
 .photo-heart.medium {
@@ -178,7 +174,7 @@ p {
     height: 165px;
 }
 
-.photo-heart .heart-shape {
+.heart-shape {
     width: 100%;
     height: 100%;
     position: relative;
@@ -189,8 +185,8 @@ p {
     border: 3px solid white;
 }
 
-.photo-heart .heart-shape::before,
-.photo-heart .heart-shape::after {
+.heart-shape::before,
+.heart-shape::after {
     content: "";
     position: absolute;
     width: 100%;
@@ -199,17 +195,17 @@ p {
     border-radius: 50%;
 }
 
-.photo-heart .heart-shape::before {
+.heart-shape::before {
     top: -50%;
     left: 0;
 }
 
-.photo-heart .heart-shape::after {
+.heart-shape::after {
     top: 0;
     right: -50%;
 }
 
-.photo-heart img {
+.heart-shape img {
     position: absolute;
     width: 140%;
     height: 140%;
@@ -225,23 +221,16 @@ p {
         transform: translateY(0) rotate(-12deg);
         opacity: 0;
     }
-    10% {
-        opacity: 0.95;
-    }
-    50% {
-        transform: translateY(-55vh) rotate(10deg);
-        opacity: 0.9;
-    }
-    90% {
-        opacity: 0.8;
-    }
+    10% { opacity: 0.95; }
+    50% { transform: translateY(-55vh) rotate(10deg); opacity: 0.9; }
+    90% { opacity: 0.8; }
     100% {
         transform: translateY(-125vh) rotate(-12deg);
         opacity: 0;
     }
 }
 
-/* Questions */
+/* QUESTIONS */
 
 .progress-track {
     width: 100%;
@@ -313,7 +302,7 @@ textarea:focus {
     overflow-wrap: anywhere;
 }
 
-/* Love letter */
+/* LOVE LETTER */
 
 .letter {
     background: #fff8fa;
@@ -322,14 +311,14 @@ textarea:focus {
     padding: 25px 20px;
     text-align: left;
     line-height: 2;
-    box-shadow: inset 0 0 20px rgba(230, 135, 169, 0.08);
+    box-shadow: inset 0 0 20px rgba(230,135,169,0.08);
 }
 
 .letter p {
     font-size: 14px;
 }
 
-/* Final celebration */
+/* FINAL */
 
 .final-heart {
     font-size: 65px;
@@ -338,7 +327,7 @@ textarea:focus {
 }
 
 @keyframes finalBeat {
-    0%, 100% { transform: scale(1); }
+    0%,100% { transform: scale(1); }
     50% { transform: scale(1.2); }
 }
 
@@ -377,28 +366,11 @@ textarea:focus {
 }
 
 @media (max-width: 480px) {
-    .container {
-        padding: 28px 18px;
-    }
-
-    .photo-heart.medium {
-        width: 75px;
-        height: 75px;
-    }
-
-    .photo-heart.large {
-        width: 105px;
-        height: 105px;
-    }
-
-    .photo-heart.extra-large {
-        width: 125px;
-        height: 125px;
-    }
-
-    p {
-        font-size: 14px;
-    }
+    .container { padding: 28px 18px; }
+    .photo-heart.medium { width: 75px; height: 75px; }
+    .photo-heart.large { width: 105px; height: 105px; }
+    .photo-heart.extra-large { width: 125px; height: 125px; }
+    p { font-size: 14px; }
 }
 </style>
 </head>
@@ -407,12 +379,20 @@ textarea:focus {
 
 <div id="photoShower"></div>
 
-<!-- PAGE 1: WELCOME -->
+<!-- MUSIC PLAYER -->
+<audio id="ourSong" loop preload="none">
+    <source src="our-song.mp3" type="audio/mpeg">
+</audio>
+
+<button type="button" id="musicButton">
+    🎶 Aap Aur Main, Aur Yeh Gaana 💗
+</button>
+
+<!-- PAGE 1 -->
 
 <section class="page active" id="welcomePage">
     <div class="container">
         <span class="emoji">💗</span>
-
         <h1>For My Favourite Girl</h1>
 
         <p>
@@ -436,13 +416,11 @@ textarea:focus {
     </div>
 </section>
 
-
-<!-- PAGE 2: QUESTIONS -->
+<!-- PAGE 2 -->
 
 <section class="page" id="questionPage">
     <div class="container">
         <span class="emoji">💕</span>
-
         <h2>Thode Se Sawal...</h2>
 
         <p>
@@ -455,13 +433,10 @@ textarea:focus {
         </div>
 
         <div class="question-count" id="questionCount"></div>
-
         <div class="question-text" id="questionText"></div>
 
-        <textarea
-            id="answerInput"
-            placeholder="Dil se jawab likhiye, meri jaan... ❤️"
-        ></textarea>
+        <textarea id="answerInput"
+            placeholder="Dil se jawab likhiye, meri jaan... ❤️"></textarea>
 
         <button type="button" class="main-btn" id="nextButton">
             Agla Sawal ❤️
@@ -469,13 +444,11 @@ textarea:focus {
     </div>
 </section>
 
-
-<!-- PAGE 3: ANSWERS -->
+<!-- PAGE 3 -->
 
 <section class="page" id="answersPage">
     <div class="container">
         <span class="emoji">🥹</span>
-
         <h2>Aapke Pyaare Jawab</h2>
 
         <p>
@@ -490,19 +463,15 @@ textarea:focus {
     </div>
 </section>
 
-
-<!-- PAGE 4: LOVE LETTER -->
+<!-- PAGE 4 -->
 
 <section class="page" id="letterPage">
     <div class="container">
         <span class="emoji">💌</span>
-
         <h2>Meri Jaan Ke Naam...</h2>
 
         <div class="letter">
-            <p>
-                Meri pyaari si jaan,
-            </p>
+            <p>Meri pyaari si jaan,</p>
 
             <p>
                 Pata hai, kabhi kabhi main sochta hoon ki meri life
@@ -534,10 +503,7 @@ textarea:focus {
                 Aakhir boyfriend hoon, thoda tang toh karunga hi! 🤭
             </p>
 
-            <p>
-                Hamesha aapka,
-            </p>
-
+            <p>Hamesha aapka,</p>
             <p class="signature">Aapka pagal sa ladka ❤️</p>
         </div>
 
@@ -547,13 +513,11 @@ textarea:focus {
     </div>
 </section>
 
-
-<!-- PAGE 5: FINAL MESSAGE -->
+<!-- PAGE 5 -->
 
 <section class="page" id="finalPage">
     <div class="container">
         <span class="final-heart">❤️</span>
-
         <h1>Bas Ek Aakhri Baat...</h1>
 
         <p>
@@ -602,9 +566,7 @@ textarea:focus {
                 main aapko choose karunga. ❤️
             </p>
 
-            <div class="signature">
-                Forever Yours... 💗
-            </div>
+            <div class="signature">Forever Yours... 💗</div>
 
             <p style="margin-top:20px;">
                 Ek tight hug aur dher saara pyaar! 🫂💕
@@ -613,11 +575,11 @@ textarea:focus {
     </div>
 </section>
 
-
 <script>
-/* ==================================
-   PHOTOS INSIDE FLOATING HEARTS
-================================== */
+
+/* =================================
+   1. PHOTO HEART SHOWER
+================================= */
 
 const photos = [
     "photo1.jpg",
@@ -643,8 +605,6 @@ let photoIndex = 0;
 let heartInterval = null;
 
 function createPhotoHeart() {
-    if (!photoShower || photos.length === 0) return;
-
     const heart = document.createElement("div");
     heart.className = "photo-heart";
 
@@ -657,7 +617,6 @@ function createPhotoHeart() {
     heartShape.className = "heart-shape";
 
     const img = document.createElement("img");
-
     img.src = photos[photoIndex];
     img.alt = "Our special memory";
 
@@ -695,9 +654,62 @@ function startPhotoHearts() {
 startPhotoHearts();
 
 
-/* ==================================
-   PAGE NAVIGATION
-================================== */
+/* =================================
+   2. MUSIC PLAYER
+================================= */
+
+const ourSong = document.getElementById("ourSong");
+const musicButton = document.getElementById("musicButton");
+
+let musicPlaying = false;
+
+function updateMusicButton() {
+    if (musicPlaying) {
+        musicButton.textContent = "⏸️ Gaana Rok Do, Jaan 🥺";
+    } else {
+        musicButton.textContent = "🎶 Aap Aur Main, Aur Yeh Gaana 💗";
+    }
+}
+
+async function playOurSong() {
+    try {
+        await ourSong.play();
+        musicPlaying = true;
+        updateMusicButton();
+    } catch (error) {
+        musicPlaying = false;
+        updateMusicButton();
+        alert("Meri jaan, gaana play karne ke liye ek baar button dabaiye. ❤️");
+    }
+}
+
+musicButton.addEventListener("click", async function() {
+    if (ourSong.paused) {
+        await playOurSong();
+    } else {
+        ourSong.pause();
+        musicPlaying = false;
+        updateMusicButton();
+    }
+});
+
+ourSong.addEventListener("play", function() {
+    musicPlaying = true;
+    updateMusicButton();
+});
+
+ourSong.addEventListener("pause", function() {
+    musicPlaying = false;
+    updateMusicButton();
+});
+
+// Attempt autoplay. The browser may require a tap first.
+playOurSong();
+
+
+/* =================================
+   3. PAGE NAVIGATION
+================================= */
 
 function showPage(pageId) {
     const pages = document.querySelectorAll(".page");
@@ -719,9 +731,9 @@ function showPage(pageId) {
 }
 
 
-/* ==================================
-   QUESTIONS AND ANSWERS
-================================== */
+/* =================================
+   4. QUESTIONS AND ANSWERS
+================================= */
 
 const questions = [
     "Aapko yaad hai hum pehli baar kab mile the? Us din ki sabse special baat kya thi? 🥹",
@@ -749,7 +761,6 @@ const nextButton = document.getElementById("nextButton");
 function startQuestions() {
     currentQuestion = 0;
     answers = [];
-
     answerInput.value = "";
 
     loadQuestion();
@@ -757,11 +768,6 @@ function startQuestions() {
 }
 
 function loadQuestion() {
-    if (currentQuestion >= questions.length) {
-        showAnswers();
-        return;
-    }
-
     questionCount.textContent =
         "Sawal " + (currentQuestion + 1) +
         " / " + questions.length;
@@ -773,11 +779,10 @@ function loadQuestion() {
 
     answerInput.value = "";
 
-    if (currentQuestion === questions.length - 1) {
-        nextButton.textContent = "Mere Jawab Dekhiye ❤️";
-    } else {
-        nextButton.textContent = "Agla Sawal ❤️";
-    }
+    nextButton.textContent =
+        currentQuestion === questions.length - 1
+        ? "Mere Jawab Dekhiye ❤️"
+        : "Agla Sawal ❤️";
 }
 
 function nextQuestion() {
@@ -790,7 +795,6 @@ function nextQuestion() {
     }
 
     answers.push(answer);
-
     currentQuestion++;
 
     if (currentQuestion < questions.length) {
@@ -826,9 +830,9 @@ function showAnswers() {
 }
 
 
-/* ==================================
-   FINAL CELEBRATION
-================================== */
+/* =================================
+   5. FINAL CELEBRATION
+================================= */
 
 function createCelebrationHearts() {
     const symbols = ["❤️", "💗", "💕", "💖", "💘", "✨", "🌸"];
@@ -838,7 +842,6 @@ function createCelebrationHearts() {
             const sparkle = document.createElement("div");
 
             sparkle.className = "sparkle";
-
             sparkle.textContent =
                 symbols[Math.floor(Math.random() * symbols.length)];
 
@@ -865,15 +868,13 @@ function finalCelebration() {
     document.getElementById("revealButton").style.display = "none";
 
     createCelebrationHearts();
-
     startPhotoHearts();
 }
 
 
-/* ==================================
-   BUTTON EVENT LISTENERS
-   All buttons are connected here.
-================================== */
+/* =================================
+   6. CONNECT ALL BUTTONS
+================================= */
 
 document.getElementById("startButton").addEventListener("click", function() {
     startQuestions();
@@ -883,19 +884,4 @@ nextButton.addEventListener("click", function() {
     nextQuestion();
 });
 
-document.getElementById("letterButton").addEventListener("click", function() {
-    showPage("letterPage");
-});
-
-document.getElementById("finalButton").addEventListener("click", function() {
-    showPage("finalPage");
-});
-
-document.getElementById("revealButton").addEventListener("click", function() {
-    finalCelebration();
-});
-
-</script>
-
-</body>
-</html>
+document.getElementById("le
