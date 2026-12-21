@@ -568,11 +568,22 @@ function showPage(pageId) {
 
   if (selectedPage) {
     selectedPage.classList.add("active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   }
 
   if (pageId !== "gamePage") {
     stopGame();
+  }
+
+  if (pageId === "gamePage") {
+    requestAnimationFrame(() => {
+      resizeCanvas();
+      draw();
+    });
   }
 }
 
