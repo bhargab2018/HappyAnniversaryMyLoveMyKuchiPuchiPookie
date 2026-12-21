@@ -1,1 +1,1113 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Love World ❤️</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Baloo 2', cursive;
+  background: linear-gradient(145deg, #ffe0ed, #f9d8ff, #ffe9e2);
+  color: #873c65;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  padding: 22px 14px 40px;
+}
+
+.page {
+  display: none;
+  animation: pageIn .65s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(39px, 9vw, 55px);
+  color: #d63384;
+  margin: 12px 0;
+}
+
+h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 36px;
+  color: #d63384;
+  margin-bottom: 12px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.card {
+  background: rgba(255,255,255,.78);
+  border: 2px solid #ffc0d9;
+  border-radius: 25px;
+  padding: 24px 17px;
+  margin: 20px 0;
+  box-shadow: 0 9px 25px #d77ba522;
+}
+
+.big-heart {
+  font-size: 75px;
+  margin: 15px 0;
+  animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+button {
+  border: none;
+  padding: 13px 23px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.main-btn {
+  color: white;
+  background: linear-gradient(135deg, #ff5c9a, #d63384);
+  box-shadow: 0 5px 15px #d6338444;
+  margin-top: 17px;
+}
+
+.secondary-btn {
+  background: white;
+  color: #d63384;
+  border: 2px solid #ffc0d9;
+  margin-top: 12px;
+}
+
+.subtitle {
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.instructions {
+  background: rgba(255,255,255,.75);
+  border-radius: 19px;
+  padding: 15px;
+  margin-top: 18px;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.score-box {
+  flex: 1;
+  background: rgba(255,255,255,.8);
+  border: 2px solid #ffc0d9;
+  border-radius: 17px;
+  padding: 8px 5px;
+  box-shadow: 0 5px 12px #d77ba522;
+}
+
+.score-box small {
+  display: block;
+  font-size: 12px;
+}
+
+.score-box strong {
+  font-size: 23px;
+  color: #d63384;
+}
+
+.game-area {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 4px solid white;
+  border-radius: 25px;
+  background: linear-gradient(180deg, #ffd9eb, #f4d9ff, #fff0f5);
+  box-shadow: 0 10px 25px #b85c8d35;
+  touch-action: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 440px;
+  touch-action: none;
+}
+
+.message {
+  min-height: 38px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #c02c78;
+  margin: 12px 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,235,246,.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  z-index: 5;
+}
+
+.overlay-card {
+  max-width: 340px;
+}
+
+.overlay h2 {
+  font-size: 35px;
+}
+
+.overlay p {
+  margin: 12px 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.final-message {
+  background: white;
+  border: 2px solid #ffc1dc;
+  border-radius: 23px;
+  padding: 22px 16px;
+  margin-top: 20px;
+  box-shadow: 0 8px 20px #d6338422;
+  line-height: 1.8;
+}
+
+.final-message h2 {
+  font-size: 34px;
+}
+
+.final-message p {
+  margin: 10px 0;
+}
+
+.letter {
+  background: #fffafa;
+  border: 2px dashed #ee9bbd;
+  border-radius: 22px;
+  padding: 23px 17px;
+  margin-top: 20px;
+  line-height: 2;
+  box-shadow: 0 8px 20px #d6338422;
+}
+
+.letter .signature {
+  font-family: 'Dancing Script', cursive;
+  font-size: 29px;
+  color: #d63384;
+  margin-top: 18px;
+}
+
+#celebration {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.falling-heart {
+  position: absolute;
+  top: -45px;
+  animation: shower linear forwards;
+}
+
+@keyframes shower {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.floating-heart {
+  position: fixed;
+  pointer-events: none;
+  animation: floatUp 5s linear forwards;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: .8;
+  }
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+.footer {
+  font-size: 13px;
+  margin-top: 25px;
+  opacity: .8;
+}
+
+@media(max-width:400px) {
+  canvas {
+    height: 390px;
+  }
+
+  .score-box {
+    padding: 7px 3px;
+  }
+
+  .score-box small {
+    font-size: 11px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="celebration"></div>
+
+<div class="container">
+
+<!-- ============================= -->
+<!-- VIRTUAL PAGE 1: WELCOME -->
+<!-- ============================= -->
+
+<section class="page active" id="welcomePage">
+
+  <h1>Welcome Meri Jaan! ❤️</h1>
+
+  <p class="subtitle">
+    Aapke liye kuch aur bhi khaas hai... 🥹
+  </p>
+
+  <div class="card">
+
+    <div class="big-heart">💗</div>
+
+    <h2>Ek Chhoti Si Pyaar Ki Duniya!</h2>
+
+    <p>
+      Madam ji, abhi tak toh aapne mere surprises dekhe hain...
+      lekin abhi toh asli masti baaki hai! 😂
+    </p>
+
+    <p style="margin-top:12px;">
+      Aaj aapko ek chhota sa game khelna padega.
+      Aur haan, jeetna zaroori hai...
+      kyunki haarne par bhi main aapko jaane nahi dunga! 🤭
+    </p>
+
+    <button class="main-btn" onclick="showPage('gamePage')">
+      Chalo, Pyaar Pakadne! 🧺❤️
+    </button>
+
+  </div>
+
+  <p>Bas dil sambhal ke rakhna! 😘</p>
+
+</section>
+
+
+<!-- ============================= -->
+<!-- VIRTUAL PAGE 2: HEART GAME -->
+<!-- ============================= -->
+
+<section class="page" id="gamePage">
+
+  <h1>Pakdo Pakdo, Mera Pyaar! ❤️</h1>
+
+  <p class="subtitle">
+    Chalo madam ji, dekhte hain kitna pyaar pakad paati ho! 🤭
+  </p>
+
+  <div class="scoreboard">
+
+    <div class="score-box">
+      <small>💗 Pyaar Pakda</small>
+      <strong id="score">0</strong>
+    </div>
+
+    <div class="score-box">
+      <small>⏰ Samay</small>
+      <strong id="time">45</strong>
+    </div>
+
+    <div class="score-box">
+      <small>🏆 Target</small>
+      <strong>50</strong>
+    </div>
+
+  </div>
+
+  <div class="game-area">
+
+    <canvas id="gameCanvas"></canvas>
+
+    <div class="overlay" id="startScreen">
+      <div class="overlay-card">
+
+        <h2>Taiyaar Ho Meri Jaan? 🥰</h2>
+
+        <p>
+          Aasman se girte dil pakadne hain! ❤️
+          Golden dil bonus denge aur nakhron se bachna hai! 😂
+        </p>
+
+        <button class="main-btn" onclick="startGame()">
+          Chalo Shuru Karein 💗
+        </button>
+
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="endScreen">
+      <div class="overlay-card">
+
+        <h2 id="endTitle">Khel Khatam! 💗</h2>
+
+        <p id="endText"></p>
+
+        <button class="main-btn" onclick="startGame()">
+          Dobara Khelo 😘
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="message" id="message">
+    Tokri ko pakdo aur dilon ki baarish shuru karo! ❤️
+  </div>
+
+  <div class="instructions">
+
+    <strong>🎮 Kaise Khelna Hai?</strong><br>
+
+    ❤️ Laal dil = 1 point<br>
+    💛 Golden dil = 5 points<br>
+    😤 Nakhre = 3 points minus!<br>
+    👆 Ungli se tokri ko left-right ghumaao.<br>
+    🎯 45 seconds mein 50 points banao!
+
+  </div>
+
+  <button class="secondary-btn" onclick="showPage('welcomePage')">
+    ← Wapas Jaao
+  </button>
+
+</section>
+
+
+<!-- ============================= -->
+<!-- VIRTUAL PAGE 3: LOVE LETTER -->
+<!-- ============================= -->
+
+<section class="page" id="letterPage">
+
+  <h1>Meri Jaan Ke Naam! 💌</h1>
+
+  <div class="big-heart">💖</div>
+
+  <div class="letter">
+
+    <h2>Ek Chhoti Si Baat... 🥹</h2>
+
+    <p>
+      Meri pyaari si jaan,
+    </p>
+
+    <p>
+      Aapne toh aaj 50 dil pakad liye...
+      lekin sach kahun toh mera dil toh kab ka aapke naam ho chuka hai! ❤️
+    </p>
+
+    <p>
+      Aapki hasi, aapke nakhre, aapka gussa aur aapki pyaari si baatein...
+      ye sab meri zindagi ko aur khoobsurat bana dete hain.
+    </p>
+
+    <p>
+      Kabhi aapko tang karunga, kabhi hasaunga,
+      kabhi jaan-bujhkar pareshan bhi karunga...
+      lekin har baar aapko bahut saara pyaar zaroor dunga! 😂💕
+    </p>
+
+    <p>
+      Bas aise hi mere saath rehna,
+      kyunki aapke bina meri kahaani adhoori hai.
+    </p>
+
+    <p>
+      Aur haan, mere pyaar ki koi expiry date nahi hai! 🤭
+    </p>
+
+    <div class="signature">
+      Sirf Aapka... ❤️
+    </div>
+
+  </div>
+
+  <button class="main-btn" onclick="showPage('finalPage')">
+    Ab Ek Aakhri Baat... 🥹
+  </button>
+
+</section>
+
+
+<!-- ============================= -->
+<!-- VIRTUAL PAGE 4: FINAL -->
+<!-- ============================= -->
+
+<section class="page" id="finalPage">
+
+  <h1>Meri Duniya! 💗</h1>
+
+  <div class="big-heart">🥹❤️</div>
+
+  <div class="card">
+
+    <h2>Bas Ek Aakhri Farmaish...</h2>
+
+    <p>
+      Itne saare surprises ke baad,
+      ab mere dil mein ek chhoti si baat hai.
+    </p>
+
+    <p style="margin-top:12px;">
+      Kya aap mere dil ki aakhri baat sunna chahengi? 👉👈
+    </p>
+
+    <button class="main-btn" onclick="goToMyLove()">
+      Dil Ki Aakhri Farmaish 🥹💗
+    </button>
+
+  </div>
+
+  <p>
+    Aapka jawaab jo bhi ho, aap mere liye bahut khaas ho. ❤️
+  </p>
+
+</section>
+
+
+<div class="footer">
+  Made with endless love, just for you! ❤️
+</div>
+
+</div>
+
+
+<script>
+
+/* =================================
+   VIRTUAL PAGE NAVIGATION
+================================= */
+
+function showPage(pageId) {
+
+  const pages = document.querySelectorAll(".page");
+
+  pages.forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  if (selectedPage) {
+    selectedPage.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  if (pageId !== "gamePage") {
+    stopGame();
+  }
+}
+
+
+/* =================================
+   GAME VARIABLES
+================================= */
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const scoreDisplay = document.getElementById("score");
+const timeDisplay = document.getElementById("time");
+const message = document.getElementById("message");
+
+let width = 0;
+let height = 0;
+
+let score = 0;
+let timeLeft = 45;
+
+let basketX = 0;
+
+let objects = [];
+
+let running = false;
+let animationId = null;
+
+let lastTime = 0;
+let spawnTimer = 0;
+
+const target = 50;
+
+const basket = {
+  width: 76,
+  height: 48,
+  y: 0
+};
+
+
+/* =================================
+   CANVAS RESPONSIVE SIZE
+================================= */
+
+function resizeCanvas() {
+
+  const rect = canvas.getBoundingClientRect();
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  width = rect.width;
+  height = rect.height;
+
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  basketX = Math.max(
+    basket.width / 2,
+    Math.min(width - basket.width / 2, basketX || width / 2)
+  );
+
+  draw();
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+
+/* =================================
+   DRAW BACKGROUND
+================================= */
+
+function drawBackground() {
+
+  ctx.clearRect(0, 0, width, height);
+
+  ctx.font = "20px Arial";
+  ctx.globalAlpha = 0.25;
+
+  for (let i = 0; i < 12; i++) {
+
+    const x = (i * 83 + 30) % width;
+    const y = (i * 71 + 25) % height;
+
+    ctx.fillText("♡", x, y);
+  }
+
+  ctx.globalAlpha = 1;
+}
+
+
+/* =================================
+   DRAW BASKET
+================================= */
+
+function drawBasket() {
+
+  basket.y = height - 65;
+
+  ctx.font = "58px Arial";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  ctx.fillText("🧺", basketX, basket.y);
+}
+
+
+/* =================================
+   DRAW FALLING OBJECTS
+================================= */
+
+function drawObjects() {
+
+  objects.forEach(obj => {
+
+    ctx.font = obj.type === "gold" ? "30px Arial" : "27px Arial";
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    let emoji = "❤️";
+
+    if (obj.type === "gold") {
+      emoji = "💛";
+    }
+
+    if (obj.type === "bad") {
+      emoji = "😤";
+    }
+
+    ctx.fillText(emoji, obj.x, obj.y);
+
+  });
+}
+
+
+function draw() {
+
+  if (!width || !height) return;
+
+  drawBackground();
+  drawObjects();
+  drawBasket();
+
+}
+
+
+/* =================================
+   MOVE BASKET
+================================= */
+
+function moveBasket(clientX) {
+
+  const rect = canvas.getBoundingClientRect();
+
+  basketX = clientX - rect.left;
+
+  basketX = Math.max(
+    basket.width / 2,
+    Math.min(width - basket.width / 2, basketX)
+  );
+
+  if (!running) {
+    draw();
+  }
+
+}
+
+
+canvas.addEventListener("pointerdown", function(e) {
+
+  if (!running) return;
+
+  e.preventDefault();
+  moveBasket(e.clientX);
+
+});
+
+
+canvas.addEventListener("pointermove", function(e) {
+
+  if (!running) return;
+
+  if (e.buttons || e.pointerType === "touch") {
+
+    e.preventDefault();
+    moveBasket(e.clientX);
+
+  }
+
+});
+
+
+/* =================================
+   SPAWN HEARTS AND NAKHRE
+================================= */
+
+function spawnObject() {
+
+  const random = Math.random();
+
+  let type = "normal";
+
+  if (random < 0.14) {
+    type = "gold";
+  } else if (random < 0.27) {
+    type = "bad";
+  }
+
+  objects.push({
+
+    x: 20 + Math.random() * Math.max(1, width - 40),
+
+    y: -30,
+
+    speed: 125 + Math.random() * 95,
+
+    type: type
+
+  });
+
+}
+
+
+/* =================================
+   GAME MESSAGES
+================================= */
+
+function showMessage(text) {
+
+  message.textContent = text;
+
+}
+
+
+/* =================================
+   UPDATE GAME
+================================= */
+
+function update(delta) {
+
+  spawnTimer += delta;
+
+  if (spawnTimer > 0.48) {
+
+    spawnObject();
+
+    spawnTimer = 0;
+
+  }
+
+  basket.y = height - 65;
+
+  for (let i = objects.length - 1; i >= 0; i--) {
+
+    const obj = objects[i];
+
+    obj.y += obj.speed * delta;
+
+    const caught =
+
+      obj.y > basket.y - 18 &&
+
+      obj.y < basket.y + 28 &&
+
+      Math.abs(obj.x - basketX) < 48;
+
+
+    if (caught) {
+
+      if (obj.type === "normal") {
+
+        score += 1;
+
+        showMessage("Areyyy! Mera pyaar pakad liya! 😍");
+
+      }
+
+      else if (obj.type === "gold") {
+
+        score += 5;
+
+        showMessage("Sone pe suhaga! Golden dil! 💛");
+
+      }
+
+      else if (obj.type === "bad") {
+
+        score = Math.max(0, score - 3);
+
+        showMessage("Haye! Nakhre pakad liye! -3 😂");
+
+      }
+
+      objects.splice(i, 1);
+
+      scoreDisplay.textContent = score;
+
+      continue;
+
+    }
+
+
+    if (obj.y > height + 35) {
+
+      objects.splice(i, 1);
+
+    }
+
+  }
+
+}
+
+
+/* =================================
+   GAME ANIMATION LOOP
+================================= */
+
+function gameLoop(timestamp) {
+
+  if (!running) return;
+
+  const delta = Math.min(
+    (timestamp - lastTime) / 1000,
+    0.05
+  );
+
+  lastTime = timestamp;
+
+  update(delta);
+
+  draw();
+
+  if (score >= target) {
+
+    finishGame(true);
+
+    return;
+
+  }
+
+  if (timeLeft <= 0) {
+
+    finishGame(false);
+
+    return;
+
+  }
+
+  animationId = requestAnimationFrame(gameLoop);
+
+}
+
+
+/* =================================
+   START GAME
+================================= */
+
+function startGame() {
+
+  stopGame();
+
+  score = 0;
+  timeLeft = 45;
+
+  objects = [];
+
+  spawnTimer = 0;
+
+  basketX = width / 2;
+
+  running = true;
+
+  scoreDisplay.textContent = score;
+  timeDisplay.textContent = timeLeft;
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("endScreen").classList.add("hidden");
+
+  showMessage("Chalo meri jaan, pyaar pakdo! ❤️");
+
+  lastTime = performance.now();
+
+  animationId = requestAnimationFrame(gameLoop);
+
+  draw();
+
+}
+
+
+/* =================================
+   STOP GAME
+================================= */
+
+function stopGame() {
+
+  running = false;
+
+  if (animationId !== null) {
+
+    cancelAnimationFrame(animationId);
+
+    animationId = null;
+
+  }
+
+}
+
+
+/* =================================
+   FINISH GAME
+================================= */
+
+function finishGame(won) {
+
+  if (!running) return;
+
+  stopGame();
+
+  objects = [];
+
+  draw();
+
+  const endTitle = document.getElementById("endTitle");
+  const endText = document.getElementById("endText");
+
+  const endScreen = document.getElementById("endScreen");
+
+  if (won) {
+
+    endTitle.textContent = "YAYYYY! JEET GAYI MERI JAAN! 🥳";
+
+    endText.textContent =
+      "Aapne " + score +
+      " points bana liye! Aap toh pyaar ki champion nikli! ❤️";
+
+    showMessage("Meri jaan, aap toh champion ho! 🏆");
+
+    heartShower();
+
+    setTimeout(function() {
+
+      showPage("letterPage");
+
+    }, 1800);
+
+  }
+
+  else {
+
+    endTitle.textContent = "Areyyy! Thoda Aur Koshish Karo! 🤭";
+
+    endText.textContent =
+      "Aapke " + score +
+      " points hue. Koi baat nahi, mera pyaar toh aapke saath hai! ❤️";
+
+    showMessage("Haar maanna mana hai, madam ji! 😂");
+
+    endScreen.classList.remove("hidden");
+
+  }
+
+}
+
+
+/* =================================
+   HEART SHOWER CELEBRATION
+================================= */
+
+function heartShower() {
+
+  const area = document.getElementById("celebration");
+
+  const hearts = [
+    "❤️",
+    "💗",
+    "💖",
+    "💕",
+    "💘",
+    "💝",
+    "🥰"
+  ];
+
+  for (let i = 0; i < 100; i++) {
+
+    const heart = document.createElement("span");
+
+    heart.className = "falling-heart";
+
+    heart.textContent =
+      hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "%";
+
+    heart.style.fontSize =
+      (15 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration =
+      (2 + Math.random() * 3) + "s";
+
+    heart.style.animationDelay =
+      Math.random() * 2 + "s";
+
+    area.appendChild(heart);
+
+    setTimeout(function() {
+
+      heart.remove();
+
+    }, 6500);
+
+  }
+
+}
+
+
+/* =================================
+   FINAL PAGE NAVIGATION
+================================= */
+
+function goToMyLove() {
+
+  window.location.href = "mylove.html";
+
+}
+
+
+/* =================================
+   INITIALIZE GAME
+================================= */
+
+resizeCanvas();
+
+</script>
+
+</body>
+</html>
