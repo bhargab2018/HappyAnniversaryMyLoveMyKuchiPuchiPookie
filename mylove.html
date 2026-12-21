@@ -1,1178 +1,901 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favourite Person ❤️</title>
 
-<title>Our Little World ❤️</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-/* =====================================
-   BASIC DESIGN
-===================================== */
-
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  font-family: 'Baloo 2', cursive;
-  color: #873c65;
-  background:
-    radial-gradient(circle at 15% 20%, #fff5fa, transparent 35%),
-    radial-gradient(circle at 85% 75%, #f1dcff, transparent 35%),
-    linear-gradient(145deg, #ffe6ef, #f8e5ff, #fff0e7);
-  overflow-x: hidden;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #ffe4ec, #fce1ef, #fff5f7);
+    color: #713b55;
 }
 
-.container {
-  width: 100%;
-  max-width: 680px;
-  margin: auto;
-  padding: 25px 15px 60px;
-  position: relative;
-  z-index: 2;
-  text-align: center;
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, #ffffffa8, transparent 30%),
+        radial-gradient(circle at 85% 80%, #ffc5d5a0, transparent 35%);
+    pointer-events: none;
+    z-index: -1;
 }
 
 .page {
-  display: none;
-  animation: pageAppear .8s ease;
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 30px 18px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
 }
 
 .page.active {
-  display: block;
+    display: flex;
+    animation: pageAppear 0.8s ease;
 }
 
 @keyframes pageAppear {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 35px 24px;
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 28px;
+    box-shadow: 0 15px 45px rgba(183, 91, 126, 0.15);
+    backdrop-filter: blur(12px);
+}
+
+h1, h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #d14f83;
 }
 
 h1 {
-  font-family: 'Dancing Script', cursive;
-  font-size: clamp(42px, 10vw, 65px);
-  color: #d63384;
-  margin: 15px 0;
-  text-shadow: 0 4px 15px #ff9fc933;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    margin-bottom: 18px;
 }
 
 h2 {
-  font-family: 'Dancing Script', cursive;
-  font-size: clamp(30px, 7vw, 39px);
-  color: #d63384;
-  margin-bottom: 13px;
+    font-size: clamp(2rem, 7vw, 3rem);
+    margin-bottom: 18px;
 }
 
 p {
-  font-size: 17px;
-  line-height: 1.85;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 15px;
 }
 
-button {
-  font-family: inherit;
-  border: none;
-  cursor: pointer;
-  font-size: 17px;
-  font-weight: 800;
-  padding: 14px 25px;
-  border-radius: 35px;
-  transition: transform .2s, box-shadow .2s;
+.emoji {
+    font-size: 48px;
+    margin-bottom: 18px;
+    display: block;
+    animation: gentleBeat 2s infinite;
 }
 
-button:active {
-  transform: scale(.94);
+@keyframes gentleBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
 }
 
 .main-btn {
-  color: white;
-  background: linear-gradient(135deg, #ff78ac, #d63384);
-  box-shadow: 0 7px 22px #d6338444;
-  margin-top: 20px;
+    border: none;
+    outline: none;
+    padding: 14px 28px;
+    margin-top: 20px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #f16b9b, #d94e83);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(217,78,131,0.3);
+    transition: 0.3s ease;
+    position: relative;
+    z-index: 5;
 }
 
 .main-btn:hover {
-  box-shadow: 0 9px 28px #d6338466;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(217,78,131,0.4);
+}
+
+.main-btn:active {
+    transform: scale(0.97);
 }
 
 .secondary-btn {
-  color: #d63384;
-  background: white;
-  border: 2px solid #ffc5dc;
-  margin-top: 15px;
-}
-
-.card {
-  background: rgba(255,255,255,.79);
-  border: 2px solid rgba(255,192,218,.8);
-  border-radius: 28px;
-  padding: 25px 19px;
-  margin: 22px 0;
-  box-shadow: 0 12px 35px #b65d8c20;
-  backdrop-filter: blur(9px);
-}
-
-.big-heart {
-  font-size: 75px;
-  margin: 15px 0;
-  animation: heartbeat 1.4s infinite;
-  filter: drop-shadow(0 5px 12px #ff83b855);
-}
-
-@keyframes heartbeat {
-  0%, 100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.15);
-  }
+    background: linear-gradient(135deg, #bd83a5, #a65f89);
 }
 
 .small-note {
-  font-size: 14px;
-  margin-top: 15px;
-  color: #a35b80;
+    font-size: 12px;
+    color: #a66c86;
+    margin-top: 18px;
 }
 
+/* Floating photo hearts */
 
-/* =====================================
-   FLOATING PHOTO HEART SHOWER
-===================================== */
-
-.photo-shower {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
+#photoShower {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
 }
 
 .photo-heart {
-  position: absolute;
-  bottom: -240px;
-
-  width: 155px;
-  height: 155px;
-
-  padding: 7px;
-
-  background: linear-gradient(
-    135deg,
-    #fff4fa,
-    #ffc5df,
-    #e8d6ff,
-    #ffe8ef
-  );
-
-  clip-path: polygon(
-    50% 96%,
-    8% 57%,
-    2% 39%,
-    5% 23%,
-    17% 10%,
-    34% 7%,
-    50% 23%,
-    66% 7%,
-    83% 10%,
-    95% 23%,
-    98% 39%,
-    92% 57%
-  );
-
-  filter:
-    drop-shadow(0 0 9px #ff9fc9)
-    drop-shadow(0 0 18px #e7b9ff);
-
-  animation: heartRise linear forwards;
-  opacity: 0;
-}
-
-.photo-heart img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-
-  clip-path: polygon(
-    50% 96%,
-    8% 57%,
-    2% 39%,
-    5% 23%,
-    17% 10%,
-    34% 7%,
-    50% 23%,
-    66% 7%,
-    83% 10%,
-    95% 23%,
-    98% 39%,
-    92% 57%
-  );
+    position: absolute;
+    bottom: -190px;
+    width: 115px;
+    height: 115px;
+    opacity: 0;
+    animation: heartRise linear forwards;
+    filter: drop-shadow(0 5px 12px rgba(205, 77, 130, 0.25));
 }
 
 .photo-heart.medium {
-  width: 125px;
-  height: 125px;
+    width: 95px;
+    height: 95px;
 }
 
 .photo-heart.large {
-  width: 165px;
-  height: 165px;
+    width: 135px;
+    height: 135px;
 }
 
 .photo-heart.extra-large {
-  width: 195px;
-  height: 195px;
+    width: 165px;
+    height: 165px;
+}
+
+.photo-heart .heart-shape {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform: rotate(-45deg);
+    background: linear-gradient(135deg, #ffb3cc, #ec6d9b);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid white;
+}
+
+.photo-heart .heart-shape::before,
+.photo-heart .heart-shape::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.photo-heart .heart-shape::before {
+    top: -50%;
+    left: 0;
+}
+
+.photo-heart .heart-shape::after {
+    top: 0;
+    right: -50%;
+}
+
+.photo-heart img {
+    position: absolute;
+    width: 140%;
+    height: 140%;
+    object-fit: cover;
+    top: -20%;
+    left: -20%;
+    transform: rotate(45deg);
+    z-index: 2;
 }
 
 @keyframes heartRise {
-
-  0% {
-    transform: translateY(0) rotate(-12deg) scale(.8);
-    opacity: 0;
-  }
-
-  12% {
-    opacity: .94;
-  }
-
-  45% {
-    transform: translateY(-55vh) rotate(9deg) scale(1);
-  }
-
-  85% {
-    opacity: .9;
-  }
-
-  100% {
-    transform: translateY(-125vh) rotate(-10deg) scale(.9);
-    opacity: 0;
-  }
-
+    0% {
+        transform: translateY(0) rotate(-12deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.95;
+    }
+    50% {
+        transform: translateY(-55vh) rotate(10deg);
+        opacity: 0.9;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-125vh) rotate(-12deg);
+        opacity: 0;
+    }
 }
 
-@media(max-width:480px) {
+/* Questions */
 
-  .photo-heart.medium {
-    width: 100px;
-    height: 100px;
-  }
-
-  .photo-heart {
-    width: 125px;
-    height: 125px;
-  }
-
-  .photo-heart.large {
-    width: 145px;
-    height: 145px;
-  }
-
-  .photo-heart.extra-large {
-    width: 165px;
-    height: 165px;
-  }
-
-}
-
-
-/* =====================================
-   QUESTIONS
-===================================== */
-
-.progress {
-  width: 100%;
-  height: 9px;
-  background: #f6d2e2;
-  border-radius: 30px;
-  overflow: hidden;
-  margin: 18px 0;
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #f8d5e2;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
 }
 
 .progress-fill {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, #ff7aaa, #c83c91);
-  border-radius: 30px;
-  transition: width .4s;
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #f16b9b, #d94e83);
+    border-radius: 20px;
+    transition: width 0.4s ease;
 }
 
-.question-number {
-  font-weight: 800;
-  color: #d63384;
-  margin: 12px 0;
+.question-count {
+    color: #c05b84;
+    font-size: 13px;
+    font-weight: 600;
 }
 
-.question-emoji {
-  font-size: 52px;
-  margin: 15px 0;
+.question-text {
+    font-size: 19px;
+    font-weight: 500;
+    margin: 22px 0;
+    color: #80445f;
 }
 
 textarea {
-  width: 100%;
-  min-height: 125px;
-  resize: vertical;
-  border: 2px solid #ffd0e2;
-  border-radius: 18px;
-  padding: 15px;
-  margin-top: 18px;
-  font-family: inherit;
-  font-size: 16px;
-  outline: none;
-  background: #fffafd;
-  color: #873c65;
+    width: 100%;
+    min-height: 115px;
+    border: 2px solid #f2c6d7;
+    border-radius: 17px;
+    padding: 15px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #713b55;
+    background: #fffafd;
+    resize: vertical;
+    outline: none;
 }
 
 textarea:focus {
-  border-color: #d63384;
-  box-shadow: 0 0 12px #ff9fc933;
+    border-color: #e879a2;
+    box-shadow: 0 0 0 3px #fce0eb;
 }
 
-textarea::placeholder {
-  color: #c18aa6;
+.answer-card {
+    text-align: left;
+    padding: 15px;
+    margin: 13px 0;
+    border-radius: 16px;
+    background: #fff2f7;
+    border: 1px solid #f7d5e3;
 }
 
-
-/* =====================================
-   ANSWERS
-===================================== */
-
-.answer-item {
-  text-align: left;
-  padding: 15px;
-  margin: 13px 0;
-  border-radius: 17px;
-  background: #fff0f6;
-  border-left: 4px solid #ec82af;
-  overflow-wrap: anywhere;
+.answer-card strong {
+    display: block;
+    color: #c34f7d;
+    margin-bottom: 7px;
 }
 
-.answer-item strong {
-  display: block;
-  color: #c02c78;
-  margin-bottom: 6px;
+.answer-card p {
+    margin: 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
-.answer-item p {
-  font-size: 15px;
-}
-
-
-/* =====================================
-   LOVE LETTER
-===================================== */
+/* Love letter */
 
 .letter {
-  background: linear-gradient(145deg, #fffafd, #fff0f7);
-  border: 2px dashed #efa5c4;
-  border-radius: 27px;
-  padding: 25px 19px;
-  margin-top: 20px;
-  line-height: 2;
-  box-shadow: 0 12px 35px #d633841c;
+    background: #fff8fa;
+    border: 1px solid #f5d5e1;
+    border-radius: 20px;
+    padding: 25px 20px;
+    text-align: left;
+    line-height: 2;
+    box-shadow: inset 0 0 20px rgba(230, 135, 169, 0.08);
 }
 
 .letter p {
-  margin: 13px 0;
+    font-size: 14px;
+}
+
+/* Final celebration */
+
+.final-heart {
+    font-size: 65px;
+    display: inline-block;
+    animation: finalBeat 1.5s infinite;
+}
+
+@keyframes finalBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+#lastMessage {
+    display: none;
+    animation: pageAppear 1s ease;
+}
+
+#lastMessage.show {
+    display: block;
 }
 
 .signature {
-  font-family: 'Dancing Script', cursive;
-  font-size: 34px;
-  color: #d63384;
-  margin-top: 22px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    color: #d14f83;
+    margin-top: 22px;
 }
 
-.hidden {
-  display: none !important;
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 4;
+    animation: sparkleRise 3s linear forwards;
 }
 
-
-/* =====================================
-   GRAND FINALE
-===================================== */
-
-.final-card {
-  background: linear-gradient(
-    145deg,
-    rgba(255,255,255,.94),
-    rgba(255,235,246,.95),
-    rgba(244,229,255,.94)
-  );
-
-  border: 2px solid #ffc4df;
-  border-radius: 30px;
-  padding: 27px 19px;
-  margin: 22px 0;
-
-  box-shadow:
-    0 12px 35px #d6338422,
-    0 0 30px #f4c0e955;
+@keyframes sparkleRise {
+    from {
+        transform: translateY(0) scale(0.5) rotate(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-100vh) scale(1.5) rotate(180deg);
+        opacity: 0;
+    }
 }
 
-.final-glow {
-  font-size: 85px;
-  animation: finalPulse 1.5s infinite;
-  filter: drop-shadow(0 0 16px #ff80b9);
-  margin: 15px 0;
+@media (max-width: 480px) {
+    .container {
+        padding: 28px 18px;
+    }
+
+    .photo-heart.medium {
+        width: 75px;
+        height: 75px;
+    }
+
+    .photo-heart.large {
+        width: 105px;
+        height: 105px;
+    }
+
+    .photo-heart.extra-large {
+        width: 125px;
+        height: 125px;
+    }
+
+    p {
+        font-size: 14px;
+    }
 }
-
-@keyframes finalPulse {
-  0%, 100% {
-    transform: scale(1);
-    filter: drop-shadow(0 0 10px #ff80b9);
-  }
-
-  50% {
-    transform: scale(1.2);
-    filter: drop-shadow(0 0 25px #ff80b9);
-  }
-}
-
-#celebration {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 20;
-}
-
-.burst-heart {
-  position: absolute;
-  top: -45px;
-  animation: burstFall linear forwards;
-}
-
-@keyframes burstFall {
-  to {
-    transform: translateY(110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-.footer {
-  margin-top: 30px;
-  font-size: 13px;
-  color: #a35b80;
-}
-
-
-/* =====================================
-   REDUCED MOTION
-===================================== */
-
-@media(prefers-reduced-motion: reduce) {
-
-  .photo-heart {
-    animation: none;
-    display: none;
-  }
-
-  .big-heart,
-  .final-glow {
-    animation: none;
-  }
-
-}
-
 </style>
 </head>
 
-
 <body>
 
+<div id="photoShower"></div>
 
-<!-- BACKGROUND PHOTO HEARTS -->
-
-<div class="photo-shower" id="photoShower"></div>
-
-<div id="celebration"></div>
-
-
-<div class="container">
-
-
-<!-- =====================================
-     PAGE 1: WELCOME
-===================================== -->
+<!-- PAGE 1: WELCOME -->
 
 <section class="page active" id="welcomePage">
+    <div class="container">
+        <span class="emoji">💗</span>
 
-  <h1>Our Little World ❤️</h1>
+        <h1>For My Favourite Girl</h1>
 
-  <p>
-    Aapke liye ek chhoti si duniya banayi hai...
-    jismein har taraf sirf aap hi aap hain! 🥹
-  </p>
+        <p>
+            Meri jaan, aaj aapke liye kuch alag hai...
+            kuch pyaara sa, kuch special sa,
+            aur sabse zyada sirf aapke liye. 🥹
+        </p>
 
-  <div class="card">
+        <p>
+            Toh madam ji, apni seat belt baandh lijiye...
+            kyunki aaj pyaar ki thodi extra dose milne wali hai! 🤭
+        </p>
 
-    <div class="big-heart">💗</div>
+        <button type="button" class="main-btn" id="startButton">
+            Chalo, Meri Jaan! 🥰✨
+        </button>
 
-    <h2>Welcome, Meri Jaan!</h2>
-
-    <p>
-      Yaad hai na hamari saari pyaari si memories?
-      Kuch hasi, kuch shararat, kuch pagalpan...
-      aur beintehaa pyaar! 🥰
-    </p>
-
-    <p style="margin-top:13px;">
-
-      Aaj main aapse kuch chhote-chhote sawaal
-      poochna chahta hoon.
-
-      Jawab dil se dena, madam ji! 🤭
-
-    </p>
-
-    <button class="main-btn" onclick="startQuestions()">
-      Chalo, Meri Jaan! 🥰✨
-    </button>
-
-  </div>
-
-  <p style="font-family:'Dancing Script';font-size:25px;">
-    Made with all my love, just for you. 💕
-  </p>
-
+        <p class="small-note">
+            Warning: Is website mein bahut saara pyaar hai. ❤️
+        </p>
+    </div>
 </section>
 
 
-
-<!-- =====================================
-     PAGE 2: QUESTIONS
-===================================== -->
+<!-- PAGE 2: QUESTIONS -->
 
 <section class="page" id="questionPage">
+    <div class="container">
+        <span class="emoji">💕</span>
 
-  <h1>Dil Se Kuch Sawaal 💌</h1>
+        <h2>Thode Se Sawal...</h2>
 
-  <div class="card">
+        <p>
+            Sach sach jawab dena, madam ji!
+            Aapke jawab mere liye bahut special hain. 🥹
+        </p>
 
-    <div class="progress">
-      <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question-count" id="questionCount"></div>
+
+        <div class="question-text" id="questionText"></div>
+
+        <textarea
+            id="answerInput"
+            placeholder="Dil se jawab likhiye, meri jaan... ❤️"
+        ></textarea>
+
+        <button type="button" class="main-btn" id="nextButton">
+            Agla Sawal ❤️
+        </button>
     </div>
-
-    <div class="question-number" id="questionNumber">
-      Sawaal 1 / 6
-    </div>
-
-    <div class="question-emoji" id="questionEmoji">
-      🌍
-    </div>
-
-    <h2 id="questionTitle">
-      Agar hum kahin ghoomne jaayein...
-    </h2>
-
-    <p id="questionDescription">
-      Toh aap mujhe duniya mein kahan le jaana chahengi?
-    </p>
-
-    <textarea
-      id="answerInput"
-      placeholder="Dil ki baat yahan likhiye, meri jaan... ❤️"
-    ></textarea>
-
-    <button
-      class="main-btn"
-      id="nextButton"
-      onclick="nextQuestion()">
-
-      Agla Sawaal 👉
-
-    </button>
-
-  </div>
-
-  <p class="small-note">
-    Har jawab mere liye ek nayi yaad banega. 💗
-  </p>
-
 </section>
 
 
-
-<!-- =====================================
-     PAGE 3: ANSWERS SUMMARY
-===================================== -->
+<!-- PAGE 3: ANSWERS -->
 
 <section class="page" id="answersPage">
+    <div class="container">
+        <span class="emoji">🥹</span>
 
-  <h1>Aapke Dil Ki Baatein 💗</h1>
+        <h2>Aapke Pyaare Jawab</h2>
 
-  <div class="big-heart">🥹</div>
+        <p>
+            Aapke har jawab ko maine apne dil ke paas rakh liya hai. ❤️
+        </p>
 
-  <div class="card">
+        <div id="answersContainer"></div>
 
-    <h2>Kitne Pyaare Jawaab!</h2>
-
-    <p>
-      Aapke jawaab mere liye bahut khaas hain.
-      Chaliye, ek baar phir inhe dekhte hain. ❤️
-    </p>
-
-    <div id="answersSummary"></div>
-
-    <button
-      class="main-btn"
-      onclick="showPage('letterPage')">
-
-      Ab Meri Baari... 💌
-
-    </button>
-
-  </div>
-
+        <button type="button" class="main-btn" id="letterButton">
+            Ab Ek Chhoti Si Baat... 💌
+        </button>
+    </div>
 </section>
 
 
-
-<!-- =====================================
-     PAGE 4: PERSONAL LOVE LETTER
-===================================== -->
+<!-- PAGE 4: LOVE LETTER -->
 
 <section class="page" id="letterPage">
+    <div class="container">
+        <span class="emoji">💌</span>
 
-  <h1>Ek Khat Sirf Aapke Naam 💌</h1>
+        <h2>Meri Jaan Ke Naam...</h2>
 
-  <div class="big-heart">❤️</div>
+        <div class="letter">
+            <p>
+                Meri pyaari si jaan,
+            </p>
 
-  <div class="letter">
+            <p>
+                Pata hai, kabhi kabhi main sochta hoon ki meri life
+                mein aapka aana kitni khoobsurat baat hai.
+                Aapke saath bitaya hua har chhota sa moment
+                mere liye bahut special hai.
+            </p>
 
-    <h2>Meri Sabse Pyaari Jaan... 🥹</h2>
+            <p>
+                Aapki hasi, aapki baatein, aapka gussa,
+                aapki shararatein aur aapka woh pyaara sa andaaz...
+                mujhe aapki har ek cheez pasand hai.
+            </p>
 
-    <p>
-      Sabse pehle toh ek baat kehna chahta hoon...
-    </p>
+            <p>
+                Main yeh nahi chahta ki aap kabhi perfect banne ki
+                koshish karein. Mujhe aap jaisi hain, bilkul waisi hi
+                bahut pyaari lagti hain.
+            </p>
 
-    <p>
-      Main aapke saath bahut khush hoon.
-      Sach mein, dil se khush hoon.
+            <p>
+                Bas aise hi mera haath pakad kar saath chalte rehna.
+                Main har khushi mein aur har mushkil mein
+                aapke saath rehna chahta hoon.
+            </p>
 
-      Mujhe aapse koi shikayat nahi hai.
-    </p>
+            <p>
+                Aur haan, kabhi kabhi meri bakwaas bhi sun liya karna.
+                Aakhir boyfriend hoon, thoda tang toh karunga hi! 🤭
+            </p>
 
-    <p>
-      Aap jaisi hain, mujhe waise hi bahut pyaari hain.
+            <p>
+                Hamesha aapka,
+            </p>
 
-      Aapki hasi, aapki baatein, aapka gussa,
-      aapke nakhre, aapki shararatein,
-      aapki har chhoti-badi aadat...
+            <p class="signature">Aapka pagal sa ladka ❤️</p>
+        </div>
 
-      mujhe sabse pyaari lagti hai. 💗
-    </p>
-
-    <p>
-      Aapki har khoobi, aapka har hunar,
-      aapki mehnat, aapke sapne aur aapki chhoti-chhoti
-      kamiyan bhi aapko woh insaan banati hain
-      jise main itna chahta hoon.
-    </p>
-
-    <p>
-      Main aapko kisi perfect insaan ki tarah nahi,
-      balki aap jo sach mein hain,
-      usi tarah pyaar karta hoon.
-    </p>
-
-    <p>
-      Mujhe aapse koi farmaish nahi hai ki aap badal jaayein.
-
-      Bas aap hamesha apni asli muskurahat ke saath rehna.
-
-      Main aapke saath har khushi aur har mushkil mein
-      khada rehna chahta hoon.
-    </p>
-
-    <p>
-      Kabhi hum hasenge, kabhi ladenge,
-      kabhi ek doosre ko tang karenge...
-
-      lekin main chahta hoon ki hum har baar
-      ek doosre ko samajhne aur sambhalne ki koshish karein.
-    </p>
-
-    <p>
-      Aur haan, aapke nakhre jhelne ka contract
-      maine bina padhe sign kar diya hai! 😂
-
-      Ab lifetime cancellation allowed nahi hai! 🤭
-    </p>
-
-    <p>
-      Thank you meri zindagi mein aane ke liye.
-
-      Thank you mujhe itni saari khushiyan dene ke liye.
-
-      Aur sabse zyada, bas aap hone ke liye.
-    </p>
-
-    <p>
-      I love you, aapki har skill, har quality,
-      har chhoti-badi baat aur aapke poore wajood se.
-
-      Aap mere liye bahut special hain. ❤️
-    </p>
-
-    <div class="signature">
-      Hamesha Aapka... 💗
+        <button type="button" class="main-btn" id="finalButton">
+            Aakhri Baar Click Kijiye, Meri Jaan 🥹
+        </button>
     </div>
-
-  </div>
-
-  <button
-    class="main-btn"
-    onclick="showPage('finalPage')">
-
-    Ek Aakhri Surprise! 🥹
-
-  </button>
-
 </section>
 
 
-
-<!-- =====================================
-     PAGE 5: GRAND FINALE
-===================================== -->
+<!-- PAGE 5: FINAL MESSAGE -->
 
 <section class="page" id="finalPage">
+    <div class="container">
+        <span class="final-heart">❤️</span>
 
-  <div class="final-card">
+        <h1>Bas Ek Aakhri Baat...</h1>
 
-    <div class="final-glow">💖</div>
+        <p>
+            Meri jaan, aap meri life ka woh hissa hain
+            jise main kabhi khona nahi chahta.
+        </p>
 
-    <h1>Sirf Aap Aur Main... ❤️</h1>
+        <button type="button" class="main-btn" id="revealButton">
+            Dil Ki Baat Sunogi? 🥺
+        </button>
 
-    <h2>Meri Jaan... 🥹</h2>
+        <div id="lastMessage">
+            <h2 style="margin-top:25px;">I Love You So Much! ❤️</h2>
 
-    <p>
-      Pata hai, duniya mein bahut saari
-      khoobsurat cheezein hain...
+            <p>
+                Main aapke saath sach mein bahut khush hoon.
+                Mujhe aapse koi shikayat nahi hai, meri jaan.
+            </p>
 
-      lekin meri favourite cheez
-      aapki muskurahat hai.
-    </p>
+            <p>
+                Aapki har quality, har skill, har chhoti-badi aadat,
+                aapki hasi, aapka gussa, aapki innocence,
+                aapki pagalpan wali harkatein...
+                mujhe aapki har cheez se pyaar hai.
+            </p>
 
-    <p style="margin-top:15px;">
+            <p>
+                Main aapko badalna nahi chahta.
+                Main bas chahta hoon ki aap hamesha apni asli
+                wali smile ke saath khush rahein.
+            </p>
 
-      Main chahta hoon ki aapki zindagi mein
-      hamesha khushiyan rahein,
+            <p>
+                Chahe din kitna bhi mushkil kyun na ho,
+                aapka saath mere liye sab kuch khoobsurat bana deta hai.
+            </p>
 
-      aapke saare sapne poore hon
-      aur aap kabhi apni muskurahat na khoyein.
+            <p>
+                Thank you meri life mein aane ke liye,
+                mujhe itna pyaar dene ke liye,
+                aur meri duniya ka sabse pyaara hissa banne ke liye.
+            </p>
 
-    </p>
+            <p>
+                Aaj, kal aur har aane wale din...
+                main aapko choose karunga. ❤️
+            </p>
 
-    <p style="margin-top:15px;">
+            <div class="signature">
+                Forever Yours... 💗
+            </div>
 
-      Aur jab bhi zindagi thodi mushkil lage,
-      yaad rakhna ki aapke saath khada rehne wala
-      ek pagal insaan hamesha hai! 😂❤️
-
-    </p>
-
-    <h2 style="margin-top:25px;">
-      Aap Meri Favourite Kahaani Hain! 💌
-    </h2>
-
-    <p>
-      Na koi shikayat, na koi kami...
-
-      bas aapka saath aur dher saara pyaar.
-    </p>
-
-    <button
-      class="main-btn"
-      onclick="finalCelebration()">
-
-      Aapke Naam Ek Aakhri Pyaar! 🥹💖
-
-    </button>
-
-  </div>
-
-
-  <!-- FINAL REVEAL -->
-
-  <div id="lastMessage" class="hidden">
-
-    <div class="letter">
-
-      <div class="final-glow">❤️</div>
-
-      <h1>I Love You! 🥹</h1>
-
-      <h2>Meri Pyaari Si Jaan...</h2>
-
-      <p>
-        Agar main hazaar baar bhi apni feelings likhun,
-        toh bhi shayad kam pad jaayengi.
-      </p>
-
-      <p>
-        Main aapke saath hoon, aapki khushiyon mein,
-        aapke sapnon mein aur aapke har naye safar mein.
-      </p>
-
-      <p>
-        Aapko badalne ki koi zaroorat nahi.
-
-        Aap jaisi hain, mere liye bahut pyaari hain.
-      </p>
-
-      <p>
-        Thank you for being you.
-
-        Thank you for being a part of my life.
-      </p>
-
-      <p>
-        Main aaj bhi aapke saath khush hoon,
-        kal bhi rahunga aur aane wale har kal mein
-        aapko khush dekhna chahta hoon.
-      </p>
-
-      <h2 style="margin-top:22px;">
-        Hamari Kahaani Hamesha Chalti Rahe... 💗
-      </h2>
-
-      <div class="signature">
-        Forever Yours... ❤️
-      </div>
-
-      <p style="margin-top:20px;">
-        P.S. Aapke nakhre jhelne ka iraada
-        abhi bhi pakka hai! 😂😘
-      </p>
-
+            <p style="margin-top:20px;">
+                Ek tight hug aur dher saara pyaar! 🫂💕
+            </p>
+        </div>
     </div>
-
-  </div>
-
 </section>
-
-
-
-<div class="footer">
-  Made with endless love, just for you. ❤️
-</div>
-
-
-</div>
-
 
 
 <script>
-
-/* =====================================
-   YOUR 15 REAL PHOTOGRAPHS
-===================================== */
-
-/*
-Upload all 15 photographs into the same
-GitHub folder as mylove.html.
-
-Required filenames:
-
-photo1.jpg
-photo2.jpg
-photo3.jpg
-...
-photo15.jpg
-
-If your pictures have different names,
-change the filenames below.
-*/
+/* ==================================
+   PHOTOS INSIDE FLOATING HEARTS
+================================== */
 
 const photos = [
-
-  "photo1.jpg",
-  "photo2.jpg",
-  "photo3.jpg",
-  "photo4.jpg",
-  "photo5.jpg",
-  "photo6.jpg",
-  "photo7.jpg",
-  "photo8.jpg",
-  "photo9.jpg",
-  "photo10.jpg",
-  "photo11.jpg",
-  "photo12.jpg",
-  "photo13.jpg",
-  "photo14.jpg",
-  "photo15.jpg"
-
+    "photo1.jpg",
+    "photo2.jpg",
+    "photo3.jpg",
+    "photo4.jpg",
+    "photo5.jpg",
+    "photo6.jpg",
+    "photo7.jpg",
+    "photo8.jpg",
+    "photo9.jpg",
+    "photo10.jpg",
+    "photo11.jpg",
+    "photo12.jpg",
+    "photo13.jpg",
+    "photo14.jpg",
+    "photo15.jpg"
 ];
 
-
-/* =====================================
-   CONTINUOUS FLOATING PHOTO HEARTS
-===================================== */
-
-const shower = document.getElementById("photoShower");
+const photoShower = document.getElementById("photoShower");
 
 let photoIndex = 0;
+let heartInterval = null;
 
 function createPhotoHeart() {
+    if (!photoShower || photos.length === 0) return;
 
-  const heart = document.createElement("div");
+    const heart = document.createElement("div");
+    heart.className = "photo-heart";
 
-  const sizes = [
-    "medium",
-    "large",
-    "extra-large"
-  ];
+    const sizes = ["medium", "large", "extra-large"];
+    const randomSize = sizes[Math.floor(Math.random() * sizes.length)];
 
-  const size =
-    sizes[Math.floor(Math.random() * sizes.length)];
+    heart.classList.add(randomSize);
 
-  heart.className = "photo-heart " + size;
+    const heartShape = document.createElement("div");
+    heartShape.className = "heart-shape";
 
-  const img = document.createElement("img");
+    const img = document.createElement("img");
 
-  img.src = photos[photoIndex % photos.length];
+    img.src = photos[photoIndex];
+    img.alt = "Our special memory";
 
-  img.alt = "Our beautiful memories";
+    img.onerror = function() {
+        this.style.display = "none";
+    };
 
-  img.onerror = function() {
-    heart.remove();
-  };
+    photoIndex = (photoIndex + 1) % photos.length;
 
-  heart.appendChild(img);
+    heartShape.appendChild(img);
+    heart.appendChild(heartShape);
 
-  heart.style.left =
-    (Math.random() * 85 + 3) + "%";
+    heart.style.left = Math.random() * 88 + "%";
 
-  const duration = 15 + Math.random() * 9;
+    const duration = 9 + Math.random() * 7;
+    heart.style.animationDuration = duration + "s";
 
-  heart.style.animationDuration =
-    duration + "s";
+    photoShower.appendChild(heart);
 
-  shower.appendChild(heart);
-
-  photoIndex++;
-
-  setTimeout(function() {
-    heart.remove();
-  }, duration * 1000 + 1000);
-
+    setTimeout(function() {
+        heart.remove();
+    }, duration * 1000 + 500);
 }
 
+function startPhotoHearts() {
+    if (heartInterval !== null) return;
 
-/* START THE HEART SHOWER */
+    createPhotoHeart();
 
-for (let i = 0; i < 10; i++) {
-
-  setTimeout(createPhotoHeart, i * 600);
-
+    heartInterval = setInterval(function() {
+        createPhotoHeart();
+    }, 650);
 }
 
-
-/* CONTINUOUS NEW HEARTS */
-
-setInterval(function() {
-
-  createPhotoHeart();
-
-}, 1300);
+startPhotoHearts();
 
 
-
-/* =====================================
+/* ==================================
    PAGE NAVIGATION
-===================================== */
+================================== */
 
 function showPage(pageId) {
+    const pages = document.querySelectorAll(".page");
 
-  const pages = document.querySelectorAll(".page");
-
-  pages.forEach(function(page) {
-
-    page.classList.remove("active");
-
-  });
-
-  const selectedPage =
-    document.getElementById(pageId);
-
-  if (selectedPage) {
-
-    selectedPage.classList.add("active");
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
+    pages.forEach(function(page) {
+        page.classList.remove("active");
     });
 
-  }
+    const selectedPage = document.getElementById(pageId);
 
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
 
 
-
-/* =====================================
-   QUESTIONS
-===================================== */
+/* ==================================
+   QUESTIONS AND ANSWERS
+================================== */
 
 const questions = [
+    "Aapko yaad hai hum pehli baar kab mile the? Us din ki sabse special baat kya thi? 🥹",
 
-  {
-    emoji: "🌍",
-    title: "Agar hum kahin ghoomne jaayein...",
-    description:
-      "Toh aap mujhe duniya mein kahan le jaana chahengi?"
-  },
+    "Meri kaunsi aadat aapko sabse zyada cute lagti hai? 🤭",
 
-  {
-    emoji: "✨",
-    title: "Aapka ek bada sapna kya hai?",
-    description:
-      "Aisa kaunsa sapna hai jise aap chahti hain ki hum dono milkar poora karein?"
-  },
+    "Agar hum dono ko ek poora din saath bitane ko mile, toh aap kya karna chahengi? 💗",
 
-  {
-    emoji: "🥹",
-    title: "Aapko sabse zyada special kab feel hota hai?",
-    description:
-      "Main aisa kya karun jisse aapko lage ki aap mere liye bahut khaas hain?"
-  },
+    "Mere saath aapki sabse favourite memory kaunsi hai? ❤️",
 
-  {
-    emoji: "📸",
-    title: "Hamari sabse pyaari memory?",
-    description:
-      "Aisi kaunsi yaad hai jise aap kabhi bhoolna nahi chahengi?"
-  },
+    "Jab aap mujhse naraaz hoti hain, toh andar se kya chahti hain ki main kya karun? 🥺",
 
-  {
-    emoji: "💗",
-    title: "Paanch saal baad hum kaise honge?",
-    description:
-      "Aap hamari zindagi ko aage kaisa dekhna chahti hain?"
-  },
-
-  {
-    emoji: "🤝",
-    title: "Ek vaada jo aap hamesha nibhana chahengi?",
-    description:
-      "Hamare rishte ke liye aapka sabse pyaara vaada kya hoga?"
-  }
-
+    "Aap hum dono ko future mein kaisa dekhna chahti hain? 💍"
 ];
 
-
 let currentQuestion = 0;
+let answers = [];
 
-const answers = [];
-
-
-const questionNumber =
-  document.getElementById("questionNumber");
-
-const questionEmoji =
-  document.getElementById("questionEmoji");
-
-const questionTitle =
-  document.getElementById("questionTitle");
-
-const questionDescription =
-  document.getElementById("questionDescription");
-
-const answerInput =
-  document.getElementById("answerInput");
-
-const progressFill =
-  document.getElementById("progressFill");
-
-const nextButton =
-  document.getElementById("nextButton");
-
-
-
-/* =====================================
-   START QUESTIONS
-===================================== */
+const questionCount = document.getElementById("questionCount");
+const questionText = document.getElementById("questionText");
+const answerInput = document.getElementById("answerInput");
+const progressFill = document.getElementById("progressFill");
+const nextButton = document.getElementById("nextButton");
 
 function startQuestions() {
+    currentQuestion = 0;
+    answers = [];
 
-  currentQuestion = 0;
+    answerInput.value = "";
 
-  answers.length = 0;
-
-  loadQuestion();
-
-  showPage("questionPage");
-
+    loadQuestion();
+    showPage("questionPage");
 }
-
-
-
-/* =====================================
-   LOAD QUESTIONS
-===================================== */
 
 function loadQuestion() {
+    if (currentQuestion >= questions.length) {
+        showAnswers();
+        return;
+    }
 
-  const question = questions[currentQuestion];
+    questionCount.textContent =
+        "Sawal " + (currentQuestion + 1) +
+        " / " + questions.length;
 
-  questionNumber.textContent =
-    "Sawaal " + (currentQuestion + 1) +
-    " / " + questions.length;
+    questionText.textContent = questions[currentQuestion];
 
-  questionEmoji.textContent =
-    question.emoji;
+    progressFill.style.width =
+        ((currentQuestion + 1) / questions.length * 100) + "%";
 
-  questionTitle.textContent =
-    question.title;
+    answerInput.value = "";
 
-  questionDescription.textContent =
-    question.description;
+    if (currentQuestion === questions.length - 1) {
+        nextButton.textContent = "Mere Jawab Dekhiye ❤️";
+    } else {
+        nextButton.textContent = "Agla Sawal ❤️";
+    }
+}
 
-  answerInput.value = "";
+function nextQuestion() {
+    const answer = answerInput.value.trim();
 
-  answerInput.placeholder =
-    "Dil ki baat yahan likhiye, meri jaan... ❤️";
+    if (answer === "") {
+        alert("Arre meri jaan! Kuch toh jawab dijiye. 🥺❤️");
+        answerInput.focus();
+        return;
+    }
 
-  progressFill.style.width =
-    (currentQuestion / questions.length * 100) + "%";
+    answers.push(answer);
 
-  nextButton.textContent =
-    currentQuestion === questions.length - 1
-      ? "Mere Jawaab Dekho! ❤️"
-      : "Agla Sawaal 👉";
+    currentQuestion++;
 
+    if (currentQuestion < questions.length) {
+        loadQuestion();
+    } else {
+        showAnswers();
+    }
+}
+
+function showAnswers() {
+    const answersContainer =
+        document.getElementById("answersContainer");
+
+    answersContainer.innerHTML = "";
+
+    questions.forEach(function(question, index) {
+        const card = document.createElement("div");
+        card.className = "answer-card";
+
+        const heading = document.createElement("strong");
+        heading.textContent = (index + 1) + ". " + question;
+
+        const answer = document.createElement("p");
+        answer.textContent = answers[index] || "No answer";
+
+        card.appendChild(heading);
+        card.appendChild(answer);
+
+        answersContainer.appendChild(card);
+    });
+
+    showPage("answersPage");
 }
 
 
+/* ==================================
+   FINAL CELEBRATION
+================================== */
 
-/* =====================================
-   NEXT QUESTION
-===================================== */
+function createCelebrationHearts() {
+    const symbols = ["❤️", "💗", "💕", "💖", "💘", "✨", "🌸"];
 
-function nextQuestion() {
+    for (let i = 0; i < 35; i++) {
+        setTimeout(function() {
+            const sparkle = document.createElement("div");
 
-  const answer = answerInput.value.trim();
+            sparkle.className = "sparkle";
 
-  if (!answer) {
+            sparkle.textContent =
+                symbols[Math.floor(Math.random() * symbols.length)];
 
-    answerInput.focus();
+            sparkle.style.left = Math.random() * 95 + "%";
+            sparkle.style.bottom = "-30px";
+            sparkle.style.fontSize =
+                (18 + Math.random() * 25) + "px";
 
-    answerInput.placeholder =
-      "Arey m
+            document.body.appendChild(sparkle);
+
+            setTimeout(function() {
+                sparkle.remove();
+            }, 3200);
+
+        }, i * 100);
+    }
+}
+
+function finalCelebration() {
+    const lastMessage = document.getElementById("lastMessage");
+
+    lastMessage.classList.add("show");
+
+    document.getElementById("revealButton").style.display = "none";
+
+    createCelebrationHearts();
+
+    startPhotoHearts();
+}
+
+
+/* ==================================
+   BUTTON EVENT LISTENERS
+   All buttons are connected here.
+================================== */
+
+document.getElementById("startButton").addEventListener("click", function() {
+    startQuestions();
+});
+
+nextButton.addEventListener("click", function() {
+    nextQuestion();
+});
+
+document.getElementById("letterButton").addEventListener("click", function() {
+    showPage("letterPage");
+});
+
+document.getElementById("finalButton").addEventListener("click", function() {
+    showPage("finalPage");
+});
+
+document.getElementById("revealButton").addEventListener("click", function() {
+    finalCelebration();
+});
+
+</script>
+
+</body>
+</html>
